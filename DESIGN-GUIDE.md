@@ -36,6 +36,7 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 | `card` | List item container with border-bottom |
 | `card-grid` | Grid that holds boxed cards |
 | `card-box` | Boxed card with border, accent border on hover |
+| `card-box-row` | Add to `card-box` to put a photo beside the text |
 | `card-title` | Title link with hover effect |
 | `card-meta` | Metadata row with opacity |
 | `card-desc` | Description with 2-line clamp |

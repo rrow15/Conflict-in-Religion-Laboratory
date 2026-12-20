@@ -1,83 +1,25 @@
 ---
-const { member } = Astro.props;
+import type { CollectionEntry } from "astro:content";
 
-const data = member.data ?? member;
-const slug = member.id ?? "";
+interface Props {
+    member: CollectionEntry<"team">;
+}
+
+const { member } = Astro.props;
+const { name, photo, position, summary, research } = member.data;
 ---
 
-<a href={`${import.meta.env.BASE_URL}/team/${slug}`} class="member-card-link">
-    <article class="member-card">
-        <img
-            src={`${import.meta.env.BASE_URL}${data.photo}`}
-            alt={data.name}
-            class="member-photo"
-        />
+<a href={`${import.meta.env.BASE_URL}/team/${member.id}`} class="card-box card-box-row">
+    <img
+        src={`${import.meta.env.BASE_URL}${photo}`}
+        alt={name}
+        class="w-[140px] h-[140px] object-cover rounded shrink-0"
+    />
 
-        <div class="member-content">
-            <h3>{data.name}</h3>
-
-            <p class="member-position">
-                {data.position}
-            </p>
-
-            {data.summary && <p class="member-summary">{data.summary}</p>}
-
-            {
-                data.research && (
-                    <p class="member-research">{data.research.join(" • ")}</p>
-                )
-            }
-        </div>
-    </article>
+    <div class="flex flex-col gap-1">
+        <h3>{name}</h3>
+        <p class="body-sm font-semibold">{position}</p>
+        {summary && <p>{summary}</p>}
+        {research && <p class="body-sm">{research.join(" • ")}</p>}
+    </div>
 </a>
-
-<style>
-    .member-card-link {
-        text-decoration: none;
-        color: inherit;
-        display: block;
-    }
-
-    .member-card {
-        display: flex;
-        gap: 1.5rem;
-        border: 1px solid #ddd;
-        border-radius: 12px;
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
-        transition:
-            transform 0.2s ease,
-            box-shadow 0.2s ease;
-    }
-
-    .member-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    }
-
-    .member-photo {
-        width: 140px;
-        height: 140px;
-        object-fit: cover;
-        border-radius: 8px;
-        flex-shrink: 0;
-    }
-
-    .member-content h3 {
-        margin: 0;
-    }
-
-    .member-position {
-        font-weight: 600;
-        margin: 0.25rem 0 0.75rem;
-    }
-
-    .member-summary {
-        margin-bottom: 0.75rem;
-    }
-
-    .member-research {
-        color: #666;
-        font-size: 0.95rem;
-    }
-</style>

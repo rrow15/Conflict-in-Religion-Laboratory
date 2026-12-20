@@ -289,7 +289,7 @@ a:hover,
 }
 
 
-/* Boxed cards in a grid (research) */
+/* Boxed cards in a grid (research, team) */
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
@@ -310,6 +310,12 @@ a:hover,
 
 .card-box:hover {
     border-color: var(--accent);
+}
+
+/* Photo beside text (team) */
+.card-box-row {
+    flex-direction: row;
+    gap: 1.5rem;
 }
 
 

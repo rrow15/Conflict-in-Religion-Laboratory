@@ -2,7 +2,7 @@
 
 Written 20 December 2026. This report only describes the site. No code was changed.
 
-> **Progress:** the structural parts of steps 1 and 2, and steps 4 to 7, are done. The unused packages and the RSS on/off switch were left alone. Still open: three missing news images, the placeholder text (step 3) and steps 8 to 10 (in step 8, research is done). The rest of this report describes the site before these fixes, so some links and line numbers are out of date.
+> **Progress:** the structural parts of steps 1 and 2, and steps 4 to 7, are done. The unused packages and the RSS on/off switch were left alone. Still open: three missing news images, the placeholder text (step 3) and steps 8 to 10 (in step 8, research and team are done). The rest of this report describes the site before these fixes, so some links and line numbers are out of date.
 
 ## The short version
 

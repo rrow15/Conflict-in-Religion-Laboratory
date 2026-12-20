@@ -35,8 +35,8 @@ const alumni = members.filter((member) => member.data.group === "alumni");
         <p class="page-subtitle">{PAGES.team.subtitle}</p>
     </header>
 
-    <section>
-        <h2>Director</h2>
+    <section class="section">
+        <h2 class="section-title">Director</h2>
 
         {
             director ? (
@@ -47,10 +47,10 @@ const alumni = members.filter((member) => member.data.group === "alumni");
         }
     </section>
 
-    <section>
-        <h2>Graduate Researchers</h2>
+    <section class="section">
+        <h2 class="section-title">Graduate Researchers</h2>
 
-        <div class="member-grid">
+        <div class="card-grid">
             {
                 graduateResearchers.map((member) => (
                     <MemberCard member={member} />
@@ -59,10 +59,10 @@ const alumni = members.filter((member) => member.data.group === "alumni");
         </div>
     </section>
 
-    <section>
-        <h2>Undergraduate Members</h2>
+    <section class="section">
+        <h2 class="section-title">Undergraduate Members</h2>
 
-        <div class="member-grid">
+        <div class="card-grid">
             {
                 undergraduateMembers.map((member) => (
                     <MemberCard member={member} />
@@ -71,10 +71,10 @@ const alumni = members.filter((member) => member.data.group === "alumni");
         </div>
     </section>
 
-    <section>
-        <h2>Affiliate Researchers</h2>
+    <section class="section">
+        <h2 class="section-title">Affiliate Researchers</h2>
 
-        <div class="member-grid">
+        <div class="card-grid">
             {
                 affiliateResearchers.map((member) => (
                     <MemberCard member={member} />
@@ -83,10 +83,10 @@ const alumni = members.filter((member) => member.data.group === "alumni");
         </div>
     </section>
 
-    <section>
-        <h2>Alumni</h2>
+    <section class="section">
+        <h2 class="section-title">Alumni</h2>
 
-        <ul class="alumni-list">
+        <ul>
             {
                 alumni.map((member) => (
                     <li>
@@ -97,33 +97,4 @@ const alumni = members.filter((member) => member.data.group === "alumni");
             }
         </ul>
     </section>
-
-    <style>
-        .member-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 2rem;
-            margin-top: 1rem;
-        }
-
-        section {
-            margin-bottom: 3rem;
-        }
-
-        @media (max-width: 768px) {
-            .member-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .alumni-list {
-            margin-top: 1rem;
-            padding-left: 1.5rem;
-        }
-
-        .alumni-list li {
-            margin-bottom: 0.75rem;
-            line-height: 1.6;
-        }
-    </style>
 </BaseLayout>

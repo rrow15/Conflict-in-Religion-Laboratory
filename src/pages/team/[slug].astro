@@ -20,50 +20,51 @@ const d = member.data;
 ---
 
 <BaseLayout title={d.name}>
-    <article class="profile">
-
-        <div class="hero">
-            <img src={`${import.meta.env.BASE_URL}${member.data.photo}`} alt={d.name} class="photo" />
+    <article class="container-narrow">
+        <header class="page-header flex items-start gap-4 max-md:flex-col">
+            <img src={`${import.meta.env.BASE_URL}${d.photo}`} alt={d.name} class="w-60 rounded shrink-0" />
 
             <div>
-                <h1>{d.name}</h1>
+                <h1 class="page-title">{d.name}</h1>
 
-                <p class="position">{d.position}</p>
+                <p class="font-semibold">{d.position}</p>
 
-                <p class="affiliation">{d.affiliation}</p>
+                <p class="body-sm mb-4">{d.affiliation}</p>
 
                 {d.pronouns && <p><strong>Pronouns:</strong> {d.pronouns}</p>}
 
                 {d.office && <p><strong>Office:</strong> {d.office}</p>}
             </div>
-        </div>
+        </header>
 
-        <section>
-            <h2>Biography</h2>
-            <Content />
+        <section class="section">
+            <h2 class="section-title">Biography</h2>
+            <div class="prose">
+                <Content />
+            </div>
         </section>
 
-        {d.research && (
-            <section>
-                <h2>Research Interests</h2>
+        {d.research && d.research.length > 0 && (
+            <section class="section">
+                <h2 class="section-title">Research Interests</h2>
                 <ul>
                     {d.research.map(item => <li>{item}</li>)}
                 </ul>
             </section>
         )}
 
-        {d.education && (
-            <section>
-                <h2>Education</h2>
+        {d.education && d.education.length > 0 && (
+            <section class="section">
+                <h2 class="section-title">Education</h2>
                 <ul>
                     {d.education.map(item => <li>{item}</li>)}
                 </ul>
             </section>
         )}
 
-        {d.current_projects && (
-            <section>
-                <h2>Current Projects</h2>
+        {d.current_projects && d.current_projects.length > 0 && (
+            <section class="section">
+                <h2 class="section-title">Current Projects</h2>
                 <ul>
                     {d.current_projects.map(item => <li>{item}</li>)}
                 </ul>
@@ -71,14 +72,14 @@ const d = member.data;
         )}
 
         {d.selected_publications && d.selected_publications.length > 0 && (
-            <section>
-                <h2>Selected Publications</h2>
+            <section class="section">
+                <h2 class="section-title">Selected Publications</h2>
 
                 <ul>
                     {d.selected_publications.map(pub => (
                         <li>
                             {pub.url ? (
-                                <a href={pub.url} target="_blank">
+                                <a href={pub.url} target="_blank" rel="noopener noreferrer">
                                     {pub.citation}
                                 </a>
                             ) : (
@@ -91,48 +92,13 @@ const d = member.data;
         )}
 
         {d.awards && d.awards.length > 0 && (
-            <section>
-                <h2>Awards</h2>
+            <section class="section">
+                <h2 class="section-title">Awards</h2>
 
                 <ul>
                     {d.awards.map(item => <li>{item}</li>)}
                 </ul>
             </section>
         )}
-
     </article>
 </BaseLayout>
-
-<style>
-.profile{
-    max-width:900px;
-    margin:auto;
-}
-
-.hero{
-    display:flex;
-    gap:2rem;
-    margin-bottom:3rem;
-    align-items:flex-start;
-}
-
-.photo{
-    width:240px;
-    border-radius:12px;
-}
-
-.position{
-    font-size:1.2rem;
-    font-weight:600;
-    margin-bottom:.25rem;
-}
-
-.affiliation{
-    color:#666;
-    margin-bottom:1rem;
-}
-
-section{
-    margin-top:2.5rem;
-}
-</style>
