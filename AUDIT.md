@@ -2,7 +2,7 @@
 
 Written 20 December 2026. This report only describes the site. No code was changed.
 
-> **Progress:** the structural parts of steps 1 and 2, and steps 4 to 8, are done. The unused packages and the RSS on/off switch were left alone. Still open: three missing news images, the placeholder text (step 3) and steps 9 and 10. The rest of this report describes the site before these fixes, so some links and line numbers are out of date. Corners: the rounder 0.75rem style was kept on purpose and is now the global style. So was the card shadow.
+> **Progress:** all the structural steps are done. Still open is the content work in step 3: the three missing news images, placeholder text, joke team members, sample news and the duplicate blog post. The rest of this report describes the site before the cleanup, so many links, file names and line numbers are out of date. The rounded corners and card shadow were kept on purpose. You can delete this file once the content work is done.
 
 ## The short version
 

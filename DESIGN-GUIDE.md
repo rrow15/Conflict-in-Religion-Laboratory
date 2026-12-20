@@ -15,7 +15,9 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 ### Typography Classes
 | Class | Description |
 |-------|-------------|
-| `title-xl` | Page title (1.5rem, 800) |
+| `page-title` | Page title (2rem to 3rem, 800) |
+| `page-subtitle` | Text under the page title (1.15rem) |
+| `title-xl` | Large heading (1.5rem, 800) |
 | `title-lg` | Section title (1.25rem, 700) |
 | `title-md` | Subsection (1.1rem, 700) |
 | `body` | Body text (0.95rem, 1.65 line-height) |
@@ -56,7 +58,7 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 | Class | Description |
 |-------|-------------|
 | `sidebar` | 280px sticky profile sidebar |
-| `sidebar-avatar` | 112px circular avatar |
+| `sidebar-avatar` | Circular photo (not shown at the moment) |
 | `sidebar-name` | Name heading |
 | `sidebar-info` | Institution/info text |
 | `sidebar-bio` | Short bio text |
@@ -85,7 +87,8 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 ## Layout
 
 ### 2-Column Structure (Primary)
-- **Left Sidebar:** Sticky profile with name, institution, social links, short bio. Width 280px desktop.
+- **Navbar:** Full width across the top, with the logo on the left.
+- **Left Sidebar:** Sticky lab profile with name, institution, social links, short bio. Width 280px desktop.
 - **Right Main:** Scrollable content area. Max-width 800px for optimal reading line length.
 - **Responsive:** Sidebar collapses to top header + border on mobile.
 
@@ -123,7 +126,7 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 - No external web fonts—self-host via fontsource packages
 
 ### Hierarchy
-- **Page title:** 1.5rem, font-weight 800, letter-spacing -0.02em, line-height 1.2
+- **Page title:** 2rem to 3rem depending on screen width, font-weight 800, letter-spacing -0.02em, line-height 1
 - **Section heading (h2):** 1.25rem, font-weight 700, border-bottom 1px solid border
 - **Body text:** 0.95rem, line-height 1.65, opacity 0.92
 
@@ -178,12 +181,16 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 src/
 ├── components/
 │   ├── layout/
-│   │   ├── LeftSidebar.astro   (uses .sidebar, .sidebar-avatar, .sidebar-name, .social-link)
+│   │   ├── LeftSidebar.astro   (uses .sidebar, .sidebar-name, .sidebar-bio, .social-link)
 │   │   ├── Navbar.astro        (uses .navbar, .nav-links, .nav-link, .btn-icon)
 │   │   ├── RightMain.astro     (uses .main-content, .main-body)
 │   │   └── Footer.astro        (uses .footer)
 │   ├── content/
-│   │   └── ContentLinks.astro
+│   │   └── ContentHeader.astro
+│   ├── home/
+│   │   └── PhotoCarousel.astro (uses .carousel, .carousel-*)
+│   ├── team/
+│   │   └── MemberCard.astro    (uses .card-box, .card-box-row)
 │   └── ui/
 │       ├── BaseItemCard.astro  (uses .card, .card-title, .card-meta, .card-desc)
 │       ├── Tag.astro          (uses .tag)

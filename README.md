@@ -1,120 +1,158 @@
-# 🎓 Academic Portfolio Astro
+# Conflict in Religion Laboratory (CORE) website
 
-[![Astro](https://img.shields.io/badge/ASTRO-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
-[![Tailwind](https://img.shields.io/badge/TAILWIND-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![License](https://img.shields.io/badge/MIT-44CC11?style=for-the-badge)](https://opensource.org/license/mit)
+The website of the Conflict in Religion Laboratory at De La Salle University.
 
-![Page Screenshot](public/main_page.jpg)
+**Live site:** https://rrow15.github.io/Conflict-in-Religion-Laboratory/
 
-A fast, minimalist, and highly customizable Astro template designed specifically for researchers, professors, PhD students, and academics. 
+Pages are written as simple text files (Markdown). Most updates mean adding or editing one file, with no programming.
 
-Strongly inspired by [Academic Pages](https://github.com/academicpages/academicpages.github.io) and [AstroPaper](https://github.com/satnaing/astro-paper), this template prioritizes content readability, SEO discoverability, and ease of configuration without touching the UI code.
+## Where to change things
 
-> 🌟 **[View the Live Demo](https://astro-academics-page.vercel.app/)**
+| To change... | Go to |
+| :--- | :--- |
+| Home page text | `src/content/bio/` |
+| Sidebar text | The top of `src/content/bio/about.md` |
+| Contact details | `src/content/bio/contact.md` |
+| Team members | `src/content/team/` |
+| Research projects | `src/content/research/` |
+| Publications | `src/content/publications/` |
+| News | `src/content/news/` |
+| Blog posts | `src/content/posts/` |
+| Home page photos | `public/gallery/` (shown in file name order) |
+| Other photos | `public/images/` |
+| Page titles, or turning a page on or off | `src/config/pages.ts` |
+| Menu links | `src/config/navigation.ts` |
+| Social links | `src/config/social.ts` |
+| Site name and description | `src/config/site.ts` |
+| Colours | `src/config/themes.ts` |
+| Fonts, spacing, cards and corners | `src/styles/global.css` |
 
-## ✨ Features
+## Adding content
 
-- **Markdown-Driven Collections:** Easily manage your `Bio`, `Blog`, `Publications`, `Projects`, `Talks`, `CV`, and `Teaching` experience purely through `.md` files, **no programming knowledge required**.
-- **Academic Standard Support:** Out-of-the-box $\LaTeX$ rendering support via `remark-math`/`rehype-katex`.
-- **Extensive Theming System:** Built-in Light/Dark mode toggle with a highly customizable underlying design system and several preset color palettes.
-- **Toggleable Sections:** Don't need a "Talks" or "Teaching" section? Disable them globally with a single boolean flag in your config.
-- **Peak Performance:** Built with Astro and Tailwind CSS v4 (via `@tailwindcss/vite`), yielding near-perfect Lighthouse scores and minimal client-side JavaScript.
-- **Analytics:** Includes native configuration options for self-hosted Umami analytics (`umami.websiteId`), as well as GA4 support (`ga4Id`).
-- **Two-Column Architecture:** Optimized layout with a sticky left profile sidebar and a scrollable main content area.
+Copy an existing file in the same folder, rename it, and edit it. The part between the `---` lines holds the details. The text goes below it.
 
-## 🚀 Getting Started
+**Rules that prevent most problems**
+- Name files in lowercase with hyphens, such as `new-award.md`. Avoid spaces.
+- Write dates as `"2026-12-31"`, with the quotation marks.
+- Photo names must match exactly, including capital letters and `.jpg` or `.png`.
+- Photo paths start with `/images/`, which means the `public/images/` folder.
+- Keep photos under about 500 KB so pages load quickly.
 
-### 1. Bootstrap the Repository
+### News
 
-**Via GitHub CLI (Recommended):**
-```bash
-gh repo create my-portfolio --template="rubzip/academic-portfolio-astro" --clone
-cd my-portfolio
+```yaml
+---
+title: "CORE wins an award"
+date: "2026-12-31"
+type: "Celebration"
+image: "/images/news/award.jpg"
+---
+
+Write the story here.
 ```
 
-**Via Standard Git:**
-```bash
-git clone https://github.com/rubzip/academic-portfolio-astro.git my-portfolio
-cd my-portfolio
+`type` must be one of `Announcement`, `Events & Activities`, `Celebration` or `Congratulations`. `image` is optional.
+
+### Team member
+
+```yaml
+---
+name: "Full Name"
+group: "graduate"
+position: "Graduate Researcher"
+affiliation: "Conflict in Religion Laboratory"
+photo: "/images/team/full-name.jpg"
+summary: "One short sentence."
+research:
+  - "First interest"
+  - "Second interest"
+order: 5
+---
+
+Write the biography here.
 ```
 
-### 2. Install Dependencies
-This project uses Node.js (requires **Node.js >= 22.12.0**).
+- `group` must be one of `director`, `graduate`, `undergraduate`, `affiliate` or `alumni`.
+- `order` sets the position within the group. Lower numbers come first.
+- You can also add lists for `education`, `current_projects`, `selected_publications` and `awards`.
+
+### Research project
+
+```yaml
+---
+title: "Project title"
+summary: "One or two sentences for the card."
+status: "Planning"
+researchers:
+  - "arrow-paquera"
+featured: true
+order: 5
+---
+
+Describe the project here.
+```
+
+- `status` must be one of `Planning`, `Data Collection`, `Analysis`, `Writing`, `Published` or `Completed`.
+- `researchers` uses the file names in `src/content/team/`, without `.md`. The page shows the person's name and links to their profile.
+- **`featured: true` is needed** for the project to appear on the Research page.
+
+### Publications and blog posts
+
+See `example_contents/publication.md` and `example_contents/post.md` for samples.
+
+## Viewing the site on your computer
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
+
 ```bash
 npm install
-```
-
-### 3. Start Development Server
-```bash
 npm run dev
 ```
-Your local server will start at `http://localhost:4321`.
 
-## 📂 Architecture & Structure
+Run `npm install` once. Then `npm run dev` starts a preview that updates as you edit. Open http://localhost:4321/Conflict-in-Religion-Laboratory/
 
-This project follows a centralized configuration architecture and is driven entirely by Markdown/MDX content.
+| Command | What it does |
+| :--- | :--- |
+| `npm run dev` | Starts a live preview |
+| `npm run build` | Builds the finished site and reports errors |
+| `npm run preview` | Shows the finished site after a build |
+
+Messages about "No files found" for talks, projects, teaching and the CV are normal. Those sections are empty and switched off.
+
+## Publishing
+
+Anything pushed to the `main` branch is published to GitHub Pages automatically. To make a larger change safely, work on another branch, check it in the preview, and then merge it into `main`.
+
+If something is wrong, such as an unknown news `type`, the build stops and the live site stays as it was. The error appears in the repository's **Actions** tab on GitHub.
+
+## Sections that are switched off
+
+Talks, Projects, Teaching and CV came with the template and are ready to use. To turn one on:
+
+1. Add content to its folder in `src/content/`. For the CV, add `src/content/cv.md`.
+2. Set it to `isActive: true` in `src/config/pages.ts`.
+3. Add a link in `src/config/navigation.ts`.
+
+Samples are in `example_contents/`.
+
+## How the project is organized
 
 ```text
-/
-├── public/                 # Static assets (images, favicon, robots.txt)
-├── src/
-│   ├── assets/             # Global icons (`icons.ts`)
-│   ├── components/         # Reusable Astro UI components (Tailwind classes used for styling)
-│   ├── config/             # ⚙️ ALL GLOBAL CONFIGURATION LIVES HERE
-│   │   ├── site.ts         # Meta details & Analytics (SITE, THEME_CONFIG, SETTINGS)
-│   │   ├── pages.ts        # Enable/Disable sections & subtitles (PAGES)
-│   │   ├── themes.ts       # Color palettes
-│   │   ├── navigation.ts   # Navbar links (NAV_LINKS)
-│   │   └── social.ts       # Social media links (SOCIALS)
-│   ├── content/            # 📝 ALL MARKDOWN CONTENT LIVES HERE
-│   │   ├── bio.md
-│   │   ├── cv.md
-│   │   ├── posts/
-│   │   ├── projects/
-│   │   ├── publications/
-│   │   ├── talks/
-│   │   └── teaching/
-│   ├── layouts/            # Page layout wrappers
-│   ├── pages/              # Astro routing
-│   ├── styles/             # Global CSS (`global.css` - Theme colors, base styles)
-│   └── types/              # TypeScript interfaces (content, display, config, themes)
-└── content.config.ts       # Zod schemas for all markdown collections
+public/              Photos, logo and icons
+src/
+  content/           All text content
+  config/            Site settings
+  content.config.ts  Which details each content type can have
+  pages/             One folder per page
+  layouts/           The frame around each page
+  components/        Reusable pieces, such as cards and the menu
+  styles/global.css  All shared styles
+  types/, utils/     Supporting code
+example_contents/    Samples to copy, and the template's original guide
 ```
 
-## 📖 Documentation & Setup
+Design rules are in [DESIGN-GUIDE.md](DESIGN-GUIDE.md). Instructions for AI tools are in [AGENTS.md](AGENTS.md).
 
-For a comprehensive, step-by-step guide on how to configure your site, modify the design, and write new content, please refer to the dedicated setup post included in this template:
+## Credits
 
-**👉 [Setting up Your Academic Portfolio](example_contents/setting-up-portfolio.md)**
-
-
-## 📋 Configuration
-
-All configuration is managed centrally in the `src/config` directory. Modify these files to personalize your portfolio without touching any UI code:
-
-| File | Purpose |
-| :--- | :--- |
-| [`pages.ts`](src/config/pages.ts) | Enable/disable entire sections (e.g., `talks`, `teaching`) and set page subtitles. |
-| [`themes.ts`](src/config/themes.ts) | Define and manage all color palettes. Use `THEME_CONFIG` in `site.ts` to apply. |
-| [`site.ts`](src/config/site.ts) | Manage metadata, analytics keys (Umami/GA4), and critical file paths. |
-| [`navigation.ts`](src/config/navigation.ts) | Define the primary navigation bar links. |
-| [`social.ts`](src/config/social.ts) | Configure social media links appearing in the footer and header. |
-
-
-## 🛠️ Build Commands
-
-All standard build commands run through `npm`:
-
-| Command | Action |
-| :--- | :--- |
-| `npm run dev` | Starts the local development server on `localhost:4321` |
-| `npm run build` | Builds your project for production output into `./dist/` |
-| `npm run preview` | Previews your production build locally |
-| `npm run format` | Runs Prettier on all files to format code |
-
-## 🤝 Contributing & License
-
-Contributions, issues, and feature requests are always welcome! Feel free to check the [issues page](https://github.com/rubzip/academic-portfolio-astro/issues).
-
-This project is licensed under the **MIT License** - see the `LICENSE` file for details.
+Built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/), from the [Academic Portfolio Astro](https://github.com/rubzip/academic-portfolio-astro) template by Rubén Gijón. Released under the MIT License. See [LICENSE](LICENSE).
