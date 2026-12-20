@@ -12,19 +12,18 @@ const members = await getCollection("team");
 
 members.sort((a, b) => a.data.order - b.data.order);
 
-const director = members.find((member) => member.data.group === "director");
-
-const graduateResearchers = members.filter(
-    (member) => member.data.group === "graduate",
-);
-
-const undergraduateMembers = members.filter(
-    (member) => member.data.group === "undergraduate",
-);
-
-const affiliateResearchers = members.filter(
-    (member) => member.data.group === "affiliate",
-);
+// Groups shown as cards, in page order. Groups with no members are hidden.
+const cardGroups = [
+    { group: "director", title: "Director" },
+    { group: "graduate", title: "Graduate Researchers" },
+    { group: "undergraduate", title: "Undergraduate Members" },
+    { group: "affiliate", title: "Affiliate Researchers" },
+]
+    .map(({ group, title }) => ({
+        title,
+        members: members.filter((member) => member.data.group === group),
+    }))
+    .filter(({ members }) => members.length > 0);
 
 const alumni = members.filter((member) => member.data.group === "alumni");
 ---
@@ -35,66 +34,33 @@ const alumni = members.filter((member) => member.data.group === "alumni");
         <p class="page-subtitle">{PAGES.team.subtitle}</p>
     </header>
 
-    <section class="section">
-        <h2 class="section-title">Director</h2>
+    {
+        cardGroups.map(({ title, members }) => (
+            <section class="section">
+                <h2 class="section-title">{title}</h2>
 
-        {
-            director ? (
-                <MemberCard member={director} />
-            ) : (
-                <p>No director found.</p>
-            )
-        }
-    </section>
+                <div class="card-grid">
+                    {members.map((member) => (
+                        <MemberCard member={member} />
+                    ))}
+                </div>
+            </section>
+        ))
+    }
 
-    <section class="section">
-        <h2 class="section-title">Graduate Researchers</h2>
+    {
+        alumni.length > 0 && (
+            <section class="section">
+                <h2 class="section-title">Alumni</h2>
 
-        <div class="card-grid">
-            {
-                graduateResearchers.map((member) => (
-                    <MemberCard member={member} />
-                ))
-            }
-        </div>
-    </section>
-
-    <section class="section">
-        <h2 class="section-title">Undergraduate Members</h2>
-
-        <div class="card-grid">
-            {
-                undergraduateMembers.map((member) => (
-                    <MemberCard member={member} />
-                ))
-            }
-        </div>
-    </section>
-
-    <section class="section">
-        <h2 class="section-title">Affiliate Researchers</h2>
-
-        <div class="card-grid">
-            {
-                affiliateResearchers.map((member) => (
-                    <MemberCard member={member} />
-                ))
-            }
-        </div>
-    </section>
-
-    <section class="section">
-        <h2 class="section-title">Alumni</h2>
-
-        <ul>
-            {
-                alumni.map((member) => (
-                    <li>
-                        <strong>{member.data.name}</strong> —{" "}
-                        {member.data.position}
-                    </li>
-                ))
-            }
-        </ul>
-    </section>
+                <ul>
+                    {alumni.map((member) => (
+                        <li>
+                            <strong>{member.data.name}</strong> — {member.data.position}
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        )
+    }
 </BaseLayout>
