@@ -37,6 +37,8 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 | `card-grid` | Grid that holds boxed cards |
 | `card-box` | Boxed card with border, accent border on hover |
 | `card-box-row` | Add to `card-box` to put a photo beside the text |
+| `media-item` | List item with room for a photo beside the text (add `has-image` when there is one) |
+| `media-image` | Cropped photo inside a `media-item` |
 | `card-title` | Title link with hover effect |
 | `card-meta` | Metadata row with opacity |
 | `card-desc` | Description with 2-line clamp |
