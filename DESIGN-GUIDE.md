@@ -39,6 +39,7 @@ accent border, soft shadow and lift on hover || `card-box` | Boxed card with bor
 accent border, soft shadow and lift on hover || `card-box-row` | Add to `card-box` to put a photo beside the text |
 accent border, soft shadow and lift on hover || `media-item` | List item with room for a photo beside the text (add `has-image` when there is one) |
 accent border, soft shadow and lift on hover || `media-image` | Cropped photo inside a `media-item` |
+| `carousel`, `carousel-*` | Photo carousel on the home page |
 accent border, soft shadow and lift on hover || `card-title` | Title link with hover effect |
 accent border, soft shadow and lift on hover || `card-meta` | Metadata row with opacity |
 accent border, soft shadow and lift on hover || `card-desc` | Description with 2-line clamp |
