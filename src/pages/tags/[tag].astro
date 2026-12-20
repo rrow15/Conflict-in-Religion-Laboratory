@@ -36,7 +36,9 @@ const content = await getContentByTag(tagName);
                 tags: item.data.tags,
                 externalUrl: item.data.external_url,
             };
-            const href = `${import.meta.env.BASE_URL}/${item.collection}/${item.id}`;
+            // Blog posts live in the "posts" folder but are shown at /blog
+            const section = item.collection === "posts" ? "blog" : item.collection;
+            const href = `${import.meta.env.BASE_URL}/${section}/${item.id}`;
             return <BaseItemCard {...listingItem} href={href} />;
         })}
     </section>

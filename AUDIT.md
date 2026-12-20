@@ -2,7 +2,7 @@
 
 Written 20 December 2026. This report only describes the site. No code was changed.
 
-> **Progress:** the structural parts of steps 1 and 2 are done. "Broken now" items 1, 2, 3, 5, 7, 8 and 10 are fixed, as are Bea's photo (item 4) and the links in item 6, except inside the old `/posts` pages. The menu now obeys the switches in `pages.ts`. Still open: three missing news images and the placeholder text. The rest of this report describes the site before these fixes, so some links and line numbers may be out of date.
+> **Progress:** the structural parts of steps 1 and 2, and steps 4, 5 and 6, are done. The unused packages and the RSS on/off switch were left alone. Still open: three missing news images, the placeholder text (step 3) and steps 7 to 10. The rest of this report describes the site before these fixes, so some links and line numbers are out of date.
 
 ## The short version
 
