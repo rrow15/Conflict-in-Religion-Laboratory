@@ -1,0 +1,178 @@
+---
+import HomeImage from "./HomeImage.astro";
+
+interface Props {
+    title: string;
+    image?: string;
+    image_alt?: string;
+}
+
+const { title, image, image_alt } = Astro.props;
+---
+
+{/* Fills the window below the menu. The page stays still until the visitor has scrolled enough, then moves on to the content. */}
+<section class="welcome">
+    <div class="welcome-content">
+        <div>
+            <h1 class="welcome-title">{title}</h1>
+
+            <div class="welcome-text">
+                <slot />
+            </div>
+        </div>
+
+        <HomeImage image={image} alt={image_alt} />
+    </div>
+
+    <button class="welcome-button">Scroll to continue ↓</button>
+</section>
+
+<script>
+    // How much scrolling it takes to pull the page to the next section.
+    // One click of a mouse wheel is about 100.
+    const SCROLL_NEEDED = 300;
+    // How far a finger must swipe on a phone or tablet, in pixels.
+    const SWIPE_NEEDED = 80;
+    // How long the pull takes, in milliseconds. A bigger number is slower.
+    const MOVE_TIME = 900;
+
+    function initWelcome() {
+        const welcome = document.querySelector<HTMLElement>(".welcome");
+        const navbar = document.querySelector<HTMLElement>(".navbar");
+        if (!welcome || !navbar) return;
+
+        // Removes all the listeners below when leaving the home page
+        const controller = new AbortController();
+        const { signal } = controller;
+        document.addEventListener("astro:before-swap", () => controller.abort(), { once: true });
+
+        // The welcome fills the window below the menu, however tall the menu is
+        const fitHeight = () =>
+            welcome.style.setProperty("--navbar-height", `${navbar.offsetHeight}px`);
+        fitHeight();
+        window.addEventListener("resize", fitHeight, { signal });
+
+        let scrolled = 0;
+        let touchStart = 0;
+        let movingUntil = 0;
+        let lastScroll = 0;
+        let usingWheelOrTouch = false;
+
+        // Scroll position where the content sits right under the menu
+        const contentTop = () => {
+            const menuStays = getComputedStyle(navbar).position === "sticky";
+            return Math.round(
+                welcome.getBoundingClientRect().bottom + window.scrollY - (menuStays ? navbar.offsetHeight : 0),
+            );
+        };
+        const inWelcome = () => window.scrollY < contentTop() - 2;
+        const atContentTop = () => Math.abs(window.scrollY - contentTop()) <= 2;
+        const isMoving = () => Date.now() < movingUntil;
+        // If the welcome is taller than the window, scroll normally so nothing is cut off
+        const fits = () => welcome.offsetHeight + navbar.offsetHeight <= window.innerHeight + 10;
+        const inPanel = (e: Event) => (e.target as Element).closest?.(".side-panel");
+
+        const pullTo = (top: number) => {
+            const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const from = window.scrollY;
+            const start = performance.now();
+            scrolled = 0;
+            // A little extra, so leftover touchpad movement is ignored too
+            movingUntil = Date.now() + MOVE_TIME + 150;
+
+            const step = (now: number) => {
+                if (signal.aborted) return;
+                const progress = reduceMotion ? 1 : Math.min(1, Math.max(0, now - start) / MOVE_TIME);
+                // Starts and ends gently
+                const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+                window.scrollTo({ top: from + (top - from) * eased, behavior: "instant" });
+                if (progress < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        };
+
+        window.addEventListener("wheel", (e) => {
+            if (e.ctrlKey || !fits()) return;
+
+            // Over the side panel, scroll only the panel itself
+            const panel = inPanel(e)?.querySelector(".side-panel-content");
+            if (panel) {
+                if (panel.scrollHeight <= panel.clientHeight) e.preventDefault();
+                return;
+            }
+
+            usingWheelOrTouch = true;
+            if (isMoving()) return e.preventDefault();
+
+            // Some browsers count in lines instead of pixels
+            const amount = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+
+            if (inWelcome()) {
+                e.preventDefault();
+                scrolled += amount;
+                if (window.scrollY <= 0) scrolled = Math.max(0, scrolled);
+                if (scrolled >= SCROLL_NEEDED) pullTo(contentTop());
+                else if (scrolled <= -SCROLL_NEEDED) pullTo(0);
+            } else if (atContentTop() && amount < 0) {
+                e.preventDefault();
+                // Arriving here while scrolling up stops first; a new scroll goes on to the welcome
+                if (Date.now() - lastScroll > 300) scrolled += amount;
+                if (scrolled <= -SCROLL_NEEDED) pullTo(0);
+            } else {
+                scrolled = 0;
+            }
+        }, { passive: false, signal });
+
+        window.addEventListener("touchstart", (e) => {
+            usingWheelOrTouch = true;
+            touchStart = e.touches[0].clientY;
+        }, { passive: true, signal });
+
+        window.addEventListener("touchmove", (e) => {
+            if (inPanel(e) || e.touches.length > 1 || !fits() || !e.cancelable) return;
+            if (isMoving()) return e.preventDefault();
+
+            const swiped = touchStart - e.touches[0].clientY;
+
+            if (inWelcome() && (swiped > 0 || window.scrollY > 0)) {
+                e.preventDefault();
+                if (swiped >= SWIPE_NEEDED) pullTo(contentTop());
+                else if (swiped <= -SWIPE_NEEDED) pullTo(0);
+            } else if (atContentTop() && swiped < 0) {
+                e.preventDefault();
+                if (swiped <= -SWIPE_NEEDED) pullTo(0);
+            }
+        }, { passive: false, signal });
+
+        window.addEventListener("keydown", (e) => {
+            usingWheelOrTouch = false;
+            if (inPanel(e) || !fits() || (e.target as Element).closest?.("button, a")) return;
+
+            if (inWelcome() && ["ArrowDown", "PageDown", " "].includes(e.key)) {
+                e.preventDefault();
+                pullTo(contentTop());
+            } else if (atContentTop() && ["ArrowUp", "PageUp"].includes(e.key)) {
+                e.preventDefault();
+                pullTo(0);
+            }
+        }, { signal });
+
+        // Dragging the scrollbar moves freely
+        window.addEventListener("mousedown", () => (usingWheelOrTouch = false), { signal });
+
+        // A fast scroll up stops at the top of the content instead of running into the welcome
+        let lastPosition = window.scrollY;
+        window.addEventListener("scroll", () => {
+            const cameFromContent = lastPosition >= contentTop() - 2;
+            if (usingWheelOrTouch && cameFromContent && inWelcome() && !isMoving() && fits()) {
+                window.scrollTo({ top: contentTop(), behavior: "instant" });
+            }
+            lastPosition = window.scrollY;
+            lastScroll = Date.now();
+        }, { signal });
+
+        welcome.querySelector(".welcome-button")?.addEventListener("click", () => pullTo(contentTop()));
+    }
+
+    document.addEventListener("astro:page-load", initWelcome);
+</script>

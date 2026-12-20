@@ -1,24 +1,40 @@
 ---
-import { NAV_LINKS, PAGES } from "../../config";
+import { NAV_LINKS, PAGES, SITE } from "../../config";
 
 // Remove the site prefix so paths match the hrefs in navigation.ts
 const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "") || "/";
 ---
 
 <nav class="navbar flex items-center gap-6">
-    <a
-        href={`${import.meta.env.BASE_URL}/`}
-        class="flex items-center gap-2"
-        style="text-decoration: none;"
-    >
-        <img
-            src={`${import.meta.env.BASE_URL}/images/core-logo.png`}
-            alt="CORE Logo"
-            class="h-10 w-10 rounded-full object-cover"
-        />
+    <div class="nav-logos">
+        <a
+            href={SITE.university.website}
+            class="nav-logo"
+            aria-label={`${SITE.university.name} website`}
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            {SITE.university.logo ? (
+                <img
+                    src={`${import.meta.env.BASE_URL}${SITE.university.logo}`}
+                    alt={SITE.university.name}
+                    class="h-10 w-auto"
+                />
+            ) : (
+                <span class="nav-logo-placeholder">DLSU logo</span>
+            )}
+        </a>
 
-        <span class="font-bold text-lg"> CORE </span>
-    </a>
+        <a href={`${import.meta.env.BASE_URL}/`} class="nav-logo">
+            <img
+                src={`${import.meta.env.BASE_URL}/images/core-logo.png`}
+                alt="CORE Logo"
+                class="h-10 w-10 rounded-full object-cover"
+            />
+
+            <span class="font-bold text-lg"> CORE </span>
+        </a>
+    </div>
 
     <ul class="nav-links">
         {

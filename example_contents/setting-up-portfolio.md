@@ -153,10 +153,10 @@ $$ E = mc^2 $$
 
 ## 5. Navigation and Social Links
 
-If you want to add or remove links in the navigation bar, or update your social media icons in the left sidebar, head over to:
+If you want to add or remove links in the navigation bar, or update your social media icons in the footer, head over to:
 
 - `src/config/navigation.ts`: Controls the top navigation bar.
-- `src/config/social.ts`: Controls the icons in your left profile sidebar.
+- `src/config/social.ts`: Controls the icons in the footer.
 
 ## 6. Building and Deploying
 

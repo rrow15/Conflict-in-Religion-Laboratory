@@ -1,4 +1,5 @@
 export interface SiteConfig {
+    university: { name: string; website: string; logo: string };
     website: string;
     author: string;
     desc: string;

@@ -10,8 +10,11 @@ Pages are written as simple text files (Markdown). Most updates mean adding or e
 
 | To change... | Go to |
 | :--- | :--- |
-| Home page text | `src/content/bio/` |
-| Sidebar text | The top of `src/content/bio/about.md` |
+| Home page text and pictures | `src/content/home/` |
+| How much scrolling it takes to leave the welcome screen | `SCROLL_NEEDED` in `src/components/home/WelcomeScreen.astro` |
+| Footer text | The top of `src/content/bio/about.md` |
+| Studies in the Get involved panel | The `study` part of a file in `src/content/research/` |
+| "Joining the lab" | `src/content/bio/contact.md` |
 | Contact details | `src/content/bio/contact.md` |
 | Team members | `src/content/team/` |
 | Research projects | `src/content/research/` |
@@ -22,6 +25,7 @@ Pages are written as simple text files (Markdown). Most updates mean adding or e
 | Other photos | `public/images/` |
 | Page titles, or turning a page on or off | `src/config/pages.ts` |
 | Menu links | `src/config/navigation.ts` |
+| DLSU logo and link | `university` in `src/config/site.ts` |
 | Social links | `src/config/social.ts` |
 | Site name and description | `src/config/site.ts` |
 | Colours | `src/config/themes.ts` |
@@ -36,6 +40,7 @@ Copy an existing file in the same folder, rename it, and edit it. The part betwe
 - Write dates as `"2026-12-31"`, with the quotation marks.
 - Photo names must match exactly, including capital letters and `.jpg` or `.png`.
 - Photo paths start with `/images/`, which means the `public/images/` folder.
+- Resize photos to about 800 pixels wide. Much bigger ones look jagged when shrunk, and much smaller ones look blurry.
 - Keep photos under about 500 KB so pages load quickly.
 
 ### News
@@ -95,6 +100,40 @@ Describe the project here.
 - `status` must be one of `Planning`, `Data Collection`, `Analysis`, `Writing`, `Published` or `Completed`.
 - `researchers` uses the file names in `src/content/team/`, without `.md`. The page shows the person's name and links to their profile.
 - **`featured: true` is needed** for the project to appear on the Research page.
+
+#### Opening or closing a call for participants
+
+Add this above the second `---` in the project's file:
+
+```yaml
+study:
+  open: true
+  summary: "One or two sentences about taking part."
+  who: "Who can join"
+  time: "How long it takes"
+  signup_url: "https://link-to-the-form"
+```
+
+`time` and `signup_url` can be left out. Without a link, the panel says "Sign-up link coming soon."
+
+It appears in the **Get involved** panel on every page, with a link to the project. To close the call, change `open` to `false`. The news and blog items in the panel update by themselves.
+
+### Home page section
+
+Each file in `src/content/home/` is one section. The lowest `order` is the green welcome screen. Add `gallery: true` to show the photo gallery beside the text instead of one picture.
+
+```yaml
+---
+title: "Why conflict?"
+order: 2
+image: "/images/why-conflict.jpg"
+image_alt: "Short description of the photo"
+---
+
+Write the text here.
+```
+
+Without `image`, a dashed placeholder box is shown.
 
 ### Publications and blog posts
 

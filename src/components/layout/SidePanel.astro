@@ -1,0 +1,126 @@
+---
+import { getCollection } from "astro:content";
+import { formatFullDate } from "../../utils/adapters";
+
+const base = import.meta.env.BASE_URL;
+
+// Studies come from the "study" part of the files in src/content/research/.
+const studies = (await getCollection("research"))
+    .filter((project) => project.data.study?.open)
+    .sort((a, b) => a.data.order - b.data.order);
+
+// The three newest news stories and blog posts.
+const news = (await getCollection("news")).map((item) => ({
+    title: item.data.title,
+    date: item.data.date,
+    href: `${base}/news#${item.id}`,
+}));
+const posts = (await getCollection("posts")).map((item) => ({
+    title: item.data.title,
+    date: item.data.date,
+    href: `${base}/blog/${item.id}`,
+}));
+const updates = [...news, ...posts]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 3);
+---
+
+<aside class="side-panel" aria-label="Get involved">
+    <button class="side-panel-tab" aria-expanded="false" aria-controls="side-panel-content">
+        Get involved
+    </button>
+
+    <div class="side-panel-content" id="side-panel-content">
+        <section>
+            <h2>Join a study</h2>
+
+            {studies.length === 0 && (
+                <p>No studies are looking for participants right now.</p>
+            )}
+
+            {studies.map(({ id, data }) => (
+                <div class="side-panel-study">
+                    <h3>{data.title}</h3>
+                    <p>{data.study?.summary}</p>
+                    <p><strong>Who can join:</strong> {data.study?.who}</p>
+                    {data.study?.time && <p><strong>Time needed:</strong> {data.study.time}</p>}
+                    {!data.study?.signup_url && <p><em>Sign-up link coming soon.</em></p>}
+
+                    <div class="flex gap-1 flex-wrap items-center">
+                        {data.study?.signup_url && (
+                            <a href={data.study.signup_url} target="_blank" rel="noopener noreferrer" class="btn">
+                                Sign up
+                            </a>
+                        )}
+                        <a href={`${base}/research/${id}`} class="body-sm">About the project</a>
+                    </div>
+                </div>
+            ))}
+        </section>
+
+        <section>
+            <h2>Join the lab</h2>
+            <p>
+                Interested in becoming a research assistant?
+                <a href={`${base}/contact#joining-the-lab`}>See how to join</a>.
+            </p>
+        </section>
+
+        <section>
+            <h2>Latest updates</h2>
+            {updates.map((item) => (
+                <p>
+                    <a href={item.href}>{item.title}</a>
+                    <time class="body-xs block" datetime={item.date}>{formatFullDate(item.date)}</time>
+                </p>
+            ))}
+        </section>
+    </div>
+</aside>
+
+<script>
+    // Opens on mouse hover, tap, or keyboard focus.
+    // Closes when the mouse leaves, on a click outside, or with the Esc key.
+    function initPanel() {
+        const panel = document.querySelector<HTMLElement>(".side-panel");
+        const tab = panel?.querySelector<HTMLElement>(".side-panel-tab");
+        if (!panel || !tab || panel.dataset.ready) return;
+        panel.dataset.ready = "true";
+
+        const setOpen = (open: boolean) => {
+            panel.classList.toggle("open", open);
+            tab.setAttribute("aria-expanded", String(open));
+        };
+
+        panel.addEventListener("pointerenter", (e) => {
+            if (e.pointerType === "mouse") setOpen(true);
+        });
+        panel.addEventListener("pointerleave", (e) => {
+            if (e.pointerType === "mouse") setOpen(false);
+        });
+
+        // Keyboard: open when the tab is reached, close when focus moves on
+        tab.addEventListener("focus", () => {
+            if (tab.matches(":focus-visible")) setOpen(true);
+        });
+        panel.addEventListener("focusout", (e) => {
+            const next = e.relatedTarget as Node | null;
+            if (next && !panel.contains(next)) setOpen(false);
+        });
+
+        // Tap: open or close
+        tab.addEventListener("click", (e) => {
+            const isMouse = (e as PointerEvent).pointerType === "mouse";
+            setOpen(isMouse || !panel.classList.contains("open"));
+        });
+
+        document.addEventListener("pointerdown", (e) => {
+            if (!panel.contains(e.target as Node)) setOpen(false);
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setOpen(false);
+        });
+    }
+
+    document.addEventListener("astro:page-load", initPanel);
+</script>

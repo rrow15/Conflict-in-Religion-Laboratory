@@ -88,6 +88,18 @@ const bio = defineCollection({
     }),
 });
 
+const home = defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/home" }),
+    schema: z.object({
+        title: z.string(),
+        order: z.number(),
+        image: z.string().optional(),
+        image_alt: z.string().optional(),
+        // true shows the photo gallery here instead of a single picture
+        gallery: z.boolean().default(false),
+    }),
+});
+
 const projects = defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
     schema: z.object({
@@ -198,6 +210,15 @@ const research = defineCollection({
 
         researchers: z.array(z.string()).optional(),
 
+        // Call for participants, shown in the Get involved panel while open is true
+        study: z.object({
+            open: z.boolean(),
+            summary: z.string(),
+            who: z.string(),
+            time: z.string().optional(),
+            signup_url: z.string().url().optional(),
+        }).optional(),
+
         featured: z.boolean().default(false),
 
         order: z.number().default(999),
@@ -214,5 +235,6 @@ export const collections = {
     team,
     research,
     bio,
+    home,
     news
 };

@@ -8,6 +8,13 @@ export const SITE: SiteConfig = {
     ogImage: "/images/core-logo.png",
     favicon: "/favicon.svg",
     lang: "en",
+    // Shown beside the CORE logo. Put the logo in public/images/ and write its path
+    // here, such as "/images/dlsu-logo.png". While empty, a placeholder is shown.
+    university: {
+        name: "De La Salle University",
+        website: "https://www.dlsu.edu.ph/",
+        logo: "",
+    },
 };
 
 export const THEME_CONFIG: ThemeConfig = {

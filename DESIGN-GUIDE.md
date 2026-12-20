@@ -51,18 +51,18 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 | `btn-sm` | Small button |
 | `btn-icon` | Icon-only circular button |
 | `icon-btn` | Social/share buttons |
-| `social-link` | Social icon links |
 | `link` | Text link with underline |
 
 ### Layout Section Classes
 | Class | Description |
 |-------|-------------|
-| `sidebar` | 280px sticky profile sidebar |
-| `sidebar-avatar` | Circular photo (not shown at the moment) |
-| `sidebar-name` | Name heading |
-| `sidebar-info` | Institution/info text |
-| `sidebar-bio` | Short bio text |
+| `side-panel`, `side-panel-*` | "Get involved" panel and its tab on the left edge |
+| `welcome`, `welcome-*` | Welcome section that fills the window below the menu. Colours: `--welcome-bg`, `--welcome-fg` |
+| `topic`, `topic-flip`, `topic-title` | Picture beside text on the home page |
+| `topic-card` | Adds a box around the section with the photo gallery |
+| `home-image` | Home page photo, or its dashed placeholder |
 | `navbar` | Top navigation bar |
+| `nav-logos`, `nav-logo` | CORE and DLSU logos in the menu bar |
 | `nav-links` | Nav link list |
 | `nav-link` | Nav link with active indicator |
 | `main-content` | Right content area wrapper |
@@ -88,9 +88,9 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 
 ### 2-Column Structure (Primary)
 - **Navbar:** Full width across the top, with the logo on the left.
-- **Left Sidebar:** Sticky lab profile with name, institution, social links, short bio. Width 280px desktop.
+- **"Get involved" panel:** Fixed to the left edge. Only the tab shows until it is hovered, tapped or focused.
 - **Right Main:** Scrollable content area. Max-width 800px for optimal reading line length.
-- **Responsive:** Sidebar collapses to top header + border on mobile.
+- **Responsive:** Home page pictures stack above their text on small screens.
 
 ### Spacing (Compact)
 - Vertical whitespace between sections: 2rem
@@ -181,7 +181,7 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 src/
 ├── components/
 │   ├── layout/
-│   │   ├── LeftSidebar.astro   (uses .sidebar, .sidebar-name, .sidebar-bio, .social-link)
+│   │   ├── SidePanel.astro (uses .side-panel, .side-panel-*)
 │   │   ├── Navbar.astro        (uses .navbar, .nav-links, .nav-link, .btn-icon)
 │   │   ├── RightMain.astro     (uses .main-content, .main-body)
 │   │   └── Footer.astro        (uses .footer)

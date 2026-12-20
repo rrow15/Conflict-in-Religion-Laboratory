@@ -10,7 +10,7 @@
 
 ## Architecture
 - **Barrel files:** `src/config/index.ts`, `src/types/index.ts`
-- **Content:** `src/content/` - Add `.md` files to subdirectories (team/, research/, publications/, news/, posts/, talks/, projects/, teaching/). `bio/` holds the home page, sidebar and contact text. Blog posts live in `posts/` but are shown at `/blog`.
+- **Content:** `src/content/` - Add `.md` files to subdirectories (team/, research/, publications/, news/, posts/, talks/, projects/, teaching/). `home/` holds the home page sections. `bio/` holds the footer (`about.md` frontmatter) and contact text. Blog posts live in `posts/` but are shown at `/blog`.
 - **Schemas:** `src/content.config.ts` - Allowed frontmatter fields for each content type
 - **Config:** `src/config/` - site.ts (SITE, THEME_CONFIG, SETTINGS, ANALYTICS), pages.ts (PAGES), navigation.ts (NAV_LINKS), social.ts (SOCIALS), themes.ts
 - **Types:** `src/types/` - content.ts (CVItem, etc.), display.ts (ListingItem, DetailItem), config.ts, themes.ts
@@ -19,7 +19,7 @@
 
 ## Key Constraints
 - **No `<style>` in `.astro` files** - Use global.css and Tailwind classes in components
-- **Layout:** Navbar across the top, then left sidebar (sticky profile) and right main (scrollable content)
+- **Layout:** Navbar across the top, then the page, then the footer. `SidePanel.astro` ("Get involved") slides over the page from a tab on the left edge. It lists research projects with `study.open: true` and the newest news and posts. The home page starts with a welcome section below the navbar (`WelcomeScreen.astro`); the page holds still until enough scrolling, then scrolls to the content
 - **Site prefix:** The site is served under `/Conflict-in-Religion-Laboratory`. Start internal links and image paths with `${import.meta.env.BASE_URL}`
 - **Page titles and switches:** Read `title`, `subtitle` and `isActive` from `PAGES`; do not type titles into pages
 - **Reuse shared styles:** Use the classes in DESIGN-GUIDE.md (`card-box`, `media-item`, `page-title`, etc.) and theme variables; no fixed colours
