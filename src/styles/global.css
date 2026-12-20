@@ -289,6 +289,30 @@ a:hover,
 }
 
 
+/* Boxed cards in a grid (research) */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 2rem;
+}
+
+.card-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    font-weight: 400;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.card-box:hover {
+    border-color: var(--accent);
+}
+
+
 /* Tags/Badges */
 .tag {
     display: inline-flex;

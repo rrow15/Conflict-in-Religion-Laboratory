@@ -23,49 +23,28 @@ const { Content } = await render(project);
 ---
 
 <BaseLayout title={project.data.title}>
-    <article class="project">
-
-        <h1>{project.data.title}</h1>
-
-        <p class="status">
-            <strong>Status:</strong> {project.data.status}
-        </p>
+    <article class="container-narrow">
+        <header class="page-header">
+            <h1 class="page-title">{project.data.title}</h1>
+            <p class="card-meta">Status: {project.data.status}</p>
+        </header>
 
         {
-            project.data.researchers &&
-            project.data.researchers.length > 0 && (
-                <>
-                    <h2>Researchers</h2>
+            project.data.researchers && project.data.researchers.length > 0 && (
+                <section class="section">
+                    <h2 class="section-title">Researchers</h2>
 
                     <ul>
                         {project.data.researchers.map((researcher) => (
                             <li>{researcher}</li>
                         ))}
                     </ul>
-                </>
+                </section>
             )
         }
 
-        <Content />
-
+        <div class="prose">
+            <Content />
+        </div>
     </article>
-
-    <style>
-        .project {
-            max-width: 900px;
-        }
-
-        .status {
-            margin-bottom: 2rem;
-            font-size: 1.05rem;
-        }
-
-        h2 {
-            margin-top: 2.5rem;
-        }
-
-        ul {
-            padding-left: 1.5rem;
-        }
-    </style>
 </BaseLayout>
