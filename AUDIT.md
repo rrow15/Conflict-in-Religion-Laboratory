@@ -2,7 +2,7 @@
 
 Written 20 December 2026. This report only describes the site. No code was changed.
 
-> **Progress:** all the structural steps are done. Still open is the content work in step 3: the three missing news images, placeholder text, joke team members, sample news and the duplicate blog post. The rest of this report describes the site before the cleanup, so many links, file names and line numbers are out of date. The rounded corners and card shadow were kept on purpose. You can delete this file once the content work is done.
+> **Progress:** all the structural steps are done. Still open is the content work in step 3: the three missing news images, placeholder text and sample news. The rest of this report describes the site before the cleanup, so many links, file names and line numbers are out of date. The rounded corners and card shadow were kept on purpose. You can delete this file once the content work is done.
 
 ## The short version
 

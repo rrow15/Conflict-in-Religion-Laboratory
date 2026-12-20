@@ -4,7 +4,6 @@ summary: "Exploring how religious, secular, agnostic, and atheist worldviews sha
 status: "Planning"
 researchers:
   - "arrow-paquera"
-  - "ballerina-cappuccina"
 featured: true
 order: 2
 ---

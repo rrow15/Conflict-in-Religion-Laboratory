@@ -7,7 +7,6 @@ status: Writing
 
 researchers:
   - arrow-paquera
-  - ballerina-cappuccina
 
 featured: true
 
