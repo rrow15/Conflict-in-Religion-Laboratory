@@ -135,7 +135,7 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 - **NO glassmorphism.**
 - NO heavy gradients.
 - Separation = 1px solid border OR subtle background variation.
-- **Subtle border-radius:** 0.25rem on cards and code blocks
+- **Rounded corners:** 0.75rem on all cards, photos and code blocks. Set once as `--radius-box` in `global.css`; use `var(--radius-box)` in CSS or `rounded-box` as a class.
 
 ### Links
 - Underline with 4px offset.

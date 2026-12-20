@@ -16,6 +16,9 @@
     --color-border: var(--border);
     --color-text-muted: var(--text-muted);
     --color-surface: var(--surface);
+
+    /* Corner roundness for all cards, photos and boxes. Change it here only. */
+    --radius-box: 0.75rem;
 }
 
 
@@ -302,7 +305,7 @@ a:hover,
     gap: 1rem;
     padding: 1.5rem;
     border: 1px solid var(--border);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-box);
     font-weight: 400;
     text-decoration: none;
     transition: border-color 0.2s ease;
@@ -338,7 +341,7 @@ a:hover,
 .media-image {
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-box);
 }
 
 .media-image img {
@@ -375,7 +378,7 @@ a:hover,
     font-weight: 600;
     font-size: 0.9rem;
     border: 1px solid var(--border);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-box);
     background: transparent;
     color: var(--foreground);
     transition: all 0.2s ease;
@@ -735,7 +738,7 @@ a:hover,
 .prose pre {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-box);
     padding: 1rem;
     overflow-x: auto;
     margin-bottom: 1rem;
@@ -750,7 +753,7 @@ a:hover,
 .prose img {
     max-width: 100%;
     height: auto;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-box);
     margin: 1rem 0;
 }
 
