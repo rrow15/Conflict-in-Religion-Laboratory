@@ -2,7 +2,7 @@
 name: "Arrow Paquera"
 group: "graduate"
 position: "graduate"
-affiliation: "Conflict in Religion Research Group"
+affiliation: "Conflict in Religion Laboratory"
 photo: "/images/team/arrow-paquera.jpg"
 
 research:

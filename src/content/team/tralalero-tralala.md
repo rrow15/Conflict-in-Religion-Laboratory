@@ -5,7 +5,7 @@ group: alumni
 
 position: Former Undergraduate Research Assistant
 
-affiliation: Conflict in Religion Research Group
+affiliation: Conflict in Religion Laboratory
 
 photo: /images/team/tralalero-tralala.jpg
 

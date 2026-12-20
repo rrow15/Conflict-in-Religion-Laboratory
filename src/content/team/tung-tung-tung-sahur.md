@@ -5,7 +5,7 @@ group: alumni
 
 position: Former Graduate Researcher
 
-affiliation: Conflict in Religion Research Group
+affiliation: Conflict in Religion Laboratory
 
 photo: /images/team/tung-tung-tung-sahur.jpg
 

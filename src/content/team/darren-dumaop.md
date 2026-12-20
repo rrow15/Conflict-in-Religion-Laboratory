@@ -5,7 +5,7 @@ group: director
 
 position: Director
 
-affiliation: Conflict in Religion Research Group
+affiliation: Conflict in Religion Laboratory
 
 photo: /images/team/darren-dumaop.jpg
 

@@ -2,9 +2,9 @@ import type { SiteConfig, ThemeConfig, SettingsConfig, UmamiAnalyticsConfig, Ana
 
 export const SITE: SiteConfig = {
     website: "https://rrow15.github.io/Conflict-in-Religion-Laboratory/",
-    author: "Conflict in Religion Research Group",
-    desc: "The Conflict in Religion Research Group conducts interdisciplinary research on religion, psychology, history, and society.",
-    title: "Conflict in Religion Research Group",
+    author: "Conflict in Religion Laboratory",
+    desc: "The Conflict in Religion Laboratory conducts interdisciplinary research on religion, psychology, history, and society.",
+    title: "Conflict in Religion Laboratory",
     ogImage: "/images/CORElogo.png",
     favicon: "/favicon.svg",
     lang: "en",

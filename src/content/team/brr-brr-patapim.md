@@ -5,7 +5,7 @@ group: undergraduate
 
 position: Undergraduate Research Assistant
 
-affiliation: Conflict in Religion Research Group
+affiliation: Conflict in Religion Laboratory
 
 photo: /images/team/brr-brr-patapim.jpg
 

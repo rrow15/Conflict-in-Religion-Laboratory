@@ -5,7 +5,7 @@ group: graduate
 
 position: Graduate Researcher
 
-affiliation: Conflict in Religion Research Group
+affiliation: Conflict in Religion Laboratory
 
 photo: /images/team/ballerina-cappuccina.jpg
 

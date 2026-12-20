@@ -5,7 +5,7 @@ group: affiliate
 
 position: Affiliate Researcher
 
-affiliation: Conflict in Religion Research Group
+affiliation: Conflict in Religion Laboratory
 
 photo: /images/team/skibidi-toilet.jpg
 
