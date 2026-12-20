@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PAGES } from "../../config";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-
+    if (PAGES.blog.isActive === false) return [];
     const posts = await getCollection("posts");
 
     return posts.map((post) => ({
@@ -21,7 +22,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={`${post.data.title} | CORE`}>
+<BaseLayout title={post.data.title}>
 
     <article class="article">
 

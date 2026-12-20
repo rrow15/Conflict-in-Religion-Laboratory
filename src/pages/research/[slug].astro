@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PAGES } from "../../config";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
+    if (PAGES.research.isActive === false) return [];
     const projects = await getCollection("research");
 
     return projects.map((project) => ({
@@ -20,7 +22,7 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<BaseLayout title={`${project.data.title} | CORE`}>
+<BaseLayout title={project.data.title}>
     <article class="project">
 
         <h1>{project.data.title}</h1>

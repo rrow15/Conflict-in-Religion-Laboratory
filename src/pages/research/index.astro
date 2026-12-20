@@ -1,6 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PAGES } from "../../config";
 import { getCollection } from "astro:content";
+
+if (PAGES.research.isActive === false) {
+    return Astro.redirect(`${import.meta.env.BASE_URL}/404`);
+}
 
 const research = await getCollection("research");
 
@@ -9,13 +14,11 @@ console.log("Research entries:", research);
 research.sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Research | CORE">
+<BaseLayout title={PAGES.research.title}>
     <section>
         <header class="page-header">
-            <h1 class="page-title">Current Research Projects</h1>
-            <p class="page-subtitle">
-                Explore the ongoing research projects conducted by CORE.
-            </p>
+            <h1 class="page-title">{PAGES.research.title}</h1>
+            <p class="page-subtitle">{PAGES.research.subtitle}</p>
         </header>
 
         <div class="project-grid">

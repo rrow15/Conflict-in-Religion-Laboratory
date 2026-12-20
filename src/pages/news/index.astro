@@ -1,6 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PAGES } from "../../config";
 import { getCollection, render } from "astro:content";
+
+if (PAGES.news.isActive === false) {
+    return Astro.redirect(`${import.meta.env.BASE_URL}/404`);
+}
 
 const allNews = await getCollection("news");
 
@@ -22,14 +27,12 @@ const types = [
 ];
 ---
 
-<BaseLayout title="News | CORE">
+<BaseLayout title={PAGES.news.title}>
     <div class="news-page">
         <header class="page-header">
-            <h1 class="page-title">News</h1>
+            <h1 class="page-title">{PAGES.news.title}</h1>
 
-            <p class="page-subtitle">
-                Updates, activities, and celebrations from CORE.
-            </p>
+            <p class="page-subtitle">{PAGES.news.subtitle}</p>
         </header>
 
         <div class="news-list">

@@ -6,9 +6,24 @@ export const PAGES: PagesConfig = {
         subtitle: "",
         isActive: true,
     },
+    team: {
+        title: "Our Team",
+        subtitle: "Meet the researchers, students, and collaborators of CORE.",
+        isActive: true,
+    },
+    research: {
+        title: "Current Research Projects",
+        subtitle: "Explore the ongoing research projects conducted by CORE.",
+        isActive: true,
+    },
+    news: {
+        title: "News",
+        subtitle: "Updates, activities, and celebrations from CORE.",
+        isActive: true,
+    },
     blog: {
         title: "Blog",
-        subtitle: "Thoughts on physics, philosophy, and music.",
+        subtitle: "Reflections, research notes, and perspectives from CORE.",
         isActive: true,
     },
     publications: {
