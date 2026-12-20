@@ -86,7 +86,7 @@ This project follows a centralized configuration architecture and is driven enti
 
 For a comprehensive, step-by-step guide on how to configure your site, modify the design, and write new content, please refer to the dedicated setup post included in this template:
 
-**👉 [Setting up Your Academic Portfolio](src/content/posts/setting-up-portfolio.md)**
+**👉 [Setting up Your Academic Portfolio](example_contents/setting-up-portfolio.md)**
 
 
 ## 📋 Configuration
