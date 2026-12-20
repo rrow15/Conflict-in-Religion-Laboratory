@@ -217,22 +217,18 @@ const jsonLd = {
         </script>
     </head>
     <body
-    class="bg-background text-foreground transition-colors duration-300 min-h-screen"
->
+        class="bg-background text-foreground transition-colors duration-300 min-h-screen"
+    >
+        <div class="mx-auto max-w-6xl w-full">
+            <Navbar />
 
-    <div class="mx-auto max-w-6xl w-full">
+            <div class="flex max-lg:flex-col min-h-screen">
+                <LeftSidebar />
 
-        <Navbar />
-
-        <div class="flex max-lg:flex-col min-h-screen">
-            <LeftSidebar />
-
-            <RightMain>
-                <slot />
-            </RightMain>
+                <RightMain>
+                    <slot />
+                </RightMain>
+            </div>
         </div>
-
-    </div>
-
-</body>
+    </body>
 </html>

@@ -6,7 +6,6 @@ export const SITE: SiteConfig = {
     desc: "The Conflict in Religion Research Group conducts interdisciplinary research on religion, psychology, history, and society.",
     title: "Conflict in Religion Research Group",
     ogImage: "/images/CORElogo.png",
-    postPerPage: 5,
     favicon: "/favicon.svg",
     lang: "en",
 };
@@ -18,8 +17,7 @@ export const THEME_CONFIG: ThemeConfig = {
 };
 
 export const SETTINGS: SettingsConfig = {
-    showTagsInNavbar: false,
-    showRSSInFooter: false,
+    showRSSInFooter: true,
     addDevToolsInProduction: false,
 };
 

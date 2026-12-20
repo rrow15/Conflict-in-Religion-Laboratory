@@ -4,7 +4,6 @@ export interface SiteConfig {
     desc: string;
     title: string;
     ogImage: string;
-    postPerPage: number;
     favicon: string;
     lang: string;
 }
@@ -16,7 +15,6 @@ export interface ThemeConfig {
 }
 
 export interface SettingsConfig {
-    showTagsInNavbar: boolean;
     showRSSInFooter: boolean;
     addDevToolsInProduction: boolean;
 }

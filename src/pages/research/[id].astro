@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
     return projects.map((project) => ({
         params: {
-            slug: project.id,
+            id: project.id,
         },
         props: {
             project,
