@@ -324,7 +324,7 @@ a:hover,
 }
 
 
-/* Photo beside text, in a list (news) */
+/* Photo beside text, in a list (news, blog) */
 .media-item {
     display: grid;
     gap: 1.5rem;

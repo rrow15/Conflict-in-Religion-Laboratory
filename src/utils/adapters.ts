@@ -7,6 +7,16 @@ function formatDate(dateValue: string | Date | undefined): string | undefined {
     return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 }
 
+// Full date for blog posts and news, e.g. "August 9, 2026"
+export function formatFullDate(date: string): string {
+    return new Date(date).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC",
+    });
+}
+
 export function getListingItem(entry: any, collection?: string): ListingItem {
     const d = entry.data;
     
