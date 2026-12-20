@@ -2,7 +2,7 @@
 title: "CORE's first publication wins Lagmay Research Award!"
 date: "2026-09-25"
 type: "Congratulations"
-image: "/images/news/lagmayaward.jpg"
+image: "/images/news/lagmay-award.jpg"
 ---
 
 Let us extend our warmest congratulations to our very own Dr. Darren Dumaop, Ms. Patricia Beatrice Maloles, Ms. Maria Elena Severina-Cruz, and Ms. Lindsey Ng-Tan, who received the prestigious Alfredo V. Lagmay Research Award at this year's Psychological Association of the Philippines Annual Convention! 🎉 

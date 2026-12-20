@@ -2,7 +2,7 @@
 title: "CORE's Dr. Darren Dumaop speaks for Global Psychology Talks 3 (GPT-3)"
 date: "2026-10-17"
 type: "Events & Activities"
-image: "/images/news/gpt3docdarren.jpg"
+image: "/images/news/global-psychology-talks.jpg"
 ---
 
 Courtesy of the International Psychology Students Organization (IPSYSO), Dr. Darren Dumaop joined GPT-3 as a distinguished speaker.

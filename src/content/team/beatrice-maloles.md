@@ -7,7 +7,7 @@ position: Laboratory Manager
 
 affiliation: Department of Psychology, De La Salle University
 
-photo: /images/team/bea-maloles.jpg
+photo: /images/team/beatrice-maloles.jpg
 
 summary: Lab Manager and Project Lead of Catholic Nationalism and Women’s Health Study
 

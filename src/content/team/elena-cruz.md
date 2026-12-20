@@ -7,7 +7,7 @@ position: Graduate Researcher
 
 affiliation: Department of Psychology, De La Salle University, Manila
 
-photo: /images/team/ena-cruz.jpg
+photo: /images/team/elena-cruz.jpg
 
 summary: Currently a PhD candidate at DLSU, co-authoring conversion studies in CORE Lab
 

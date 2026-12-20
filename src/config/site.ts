@@ -5,7 +5,7 @@ export const SITE: SiteConfig = {
     author: "Conflict in Religion Laboratory",
     desc: "The Conflict in Religion Laboratory conducts interdisciplinary research on religion, psychology, history, and society.",
     title: "Conflict in Religion Laboratory",
-    ogImage: "/images/CORElogo.png",
+    ogImage: "/images/core-logo.png",
     favicon: "/favicon.svg",
     lang: "en",
 };
