@@ -47,11 +47,11 @@ const { title, date, author, description, image, tags = [] } = post.data;
                 }
             </div>
 
-            {description && <p class="page-subtitle mb-4">{description}</p>}
+            {description && <p class="page-subtitle">{description}</p>}
 
             {
                 tags.length > 0 && (
-                    <div class="flex gap-2 flex-wrap">
+                    <div class="flex gap-2 flex-wrap mt-4">
                         {tags.map((tag) => (
                             <Tag name={tag} size="sm" />
                         ))}
