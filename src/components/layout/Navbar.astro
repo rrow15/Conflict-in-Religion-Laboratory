@@ -1,7 +1,8 @@
 ---
 import { NAV_LINKS, PAGES } from "../../config";
 
-const currentPath = Astro.url.pathname;
+// Remove the site prefix so paths match the hrefs in navigation.ts
+const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "") || "/";
 ---
 
 <nav class="navbar flex items-center gap-6">
@@ -27,7 +28,7 @@ const currentPath = Astro.url.pathname;
                     ? "home"
                     : link.href.split("/").filter(Boolean)[0];
                 const pageConfig = (PAGES as any)[pageKey];
-                return link.isActive !== false && pageConfig?.active !== false;
+                return link.isActive !== false && pageConfig?.isActive !== false;
             }).map((link) => (
                 <li>
                     <a

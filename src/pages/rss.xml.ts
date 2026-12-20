@@ -11,13 +11,13 @@ export async function GET(context: any) {
             title: post.data.title,
             pubDate: post.data.date,
             description: post.data.description,
-            link: `/posts/${post.id}/`,
+            link: `${import.meta.env.BASE_URL}/posts/${post.id}/`,
         })),
         ...publications.map((pub: any) => ({
             title: `[Publication] ${pub.data.title}`,
             pubDate: pub.data.date,
             description: pub.data.description || `Published in ${pub.data.journal || 'Journal'}`,
-            link: `/publications/${pub.id}/`,
+            link: `${import.meta.env.BASE_URL}/publications/${pub.id}/`,
         })),
     ].sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
 

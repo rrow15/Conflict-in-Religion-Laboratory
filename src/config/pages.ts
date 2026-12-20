@@ -41,4 +41,9 @@ export const PAGES: PagesConfig = {
         subtitle: "Academic and professional history.",
         isActive: true,
     },
+    contact: {
+        title: "Contact",
+        subtitle: "Get in touch with the CORE lab.",
+        isActive: true,
+    },
 };

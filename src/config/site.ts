@@ -5,7 +5,7 @@ export const SITE: SiteConfig = {
     author: "Conflict in Religion Research Group",
     desc: "The Conflict in Religion Research Group conducts interdisciplinary research on religion, psychology, history, and society.",
     title: "Conflict in Religion Research Group",
-    ogImage: "shannon.webp",
+    ogImage: "/images/CORElogo.png",
     postPerPage: 5,
     favicon: "/favicon.svg",
     lang: "en",

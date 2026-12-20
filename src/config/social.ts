@@ -2,41 +2,19 @@ import type { SocialLink } from "../types";
 
 export const SOCIALS: SocialLink[] = [
     {
-        name: "Github",
+        name: "Facebook",
         href: "https://www.facebook.com/conflictinreligion",
-        linkTitle: `ConflictinReligion on FB`,
+        linkTitle: "Conflict in Religion on Facebook",
         isActive: true,
-    },
-    {
-        name: "Mail",
-        href: "https://www.facebook.com/conflictinreligion",
-        linkTitle: `ConflictinReligion on FB`,
-        isActive: true,
-    },
-    {
-        name: "Google Scholar",
-        href: "https://www.facebook.com/conflictinreligion",
-        linkTitle: `ConflictinReligion on FB`,
-        isActive: true,
-    },
-    {
-        name: "ORCID",
-        href: "https://www.facebook.com/conflictinreligion",
-        linkTitle: `ConflictinReligion on FB`,
-        isActive: true,
-    },
-    {
-        name: "LinkedIn",
-        href: "https://www.facebook.com/conflictinreligion",
-        linkTitle: `ConflictinReligion on FB`,
-        isActive: true, // Assuming Claude doesn't have a LinkedIn profile
     },
 ];
 
+// Maps a SOCIALS name to its icon file in src/assets/icons/
 export const SOCIAL_ICONS: Record<string, string> = {
+    Facebook: "Facebook",
     Github: "Github",
     Mail: "Mail",
-    Linkedin: "LinkedIn",
+    LinkedIn: "LinkedIn",
     "Google Scholar": "GoogleScholar",
     ORCID: "ORCID",
     RSS: "RSS",

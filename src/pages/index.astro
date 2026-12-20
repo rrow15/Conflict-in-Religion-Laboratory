@@ -5,20 +5,15 @@ import { PAGES } from "../config";
 import PhotoCarousel from "../components/home/PhotoCarousel.astro";
 
 const aboutEntry = await getEntry("bio", "about");
-const missionEntry = await getEntry("bio", "mission");
-const visionEntry = await getEntry("bio", "vision");
+const missionVisionEntry = await getEntry("bio", "mission-and-vision");
 const researchAreasEntry = await getEntry("bio", "research-areas");
 
 const { Content: AboutContent } = aboutEntry
     ? await render(aboutEntry)
     : { Content: null };
 
-const { Content: MissionContent } = missionEntry
-    ? await render(missionEntry)
-    : { Content: null };
-
-const { Content: VisionContent } = visionEntry
-    ? await render(visionEntry)
+const { Content: MissionVisionContent } = missionVisionEntry
+    ? await render(missionVisionEntry)
     : { Content: null };
 
 const { Content: ResearchAreasContent } = researchAreasEntry
@@ -40,18 +35,10 @@ const { Content: ResearchAreasContent } = researchAreasEntry
         <PhotoCarousel />
 
         <section class="section">
-            <h2 class="section-title">Mission</h2>
+            <h2 class="section-title">Mission and Vision</h2>
 
             <div class="prose">
-                {MissionContent && <MissionContent />}
-            </div>
-        </section>
-
-        <section class="section">
-            <h2 class="section-title">Vision</h2>
-
-            <div class="prose">
-                {VisionContent && <VisionContent />}
+                {MissionVisionContent && <MissionVisionContent />}
             </div>
         </section>
 
