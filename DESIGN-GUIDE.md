@@ -59,11 +59,11 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 |-------|-------------|
 | `side-panel`, `side-panel-*` | "Get involved" panel and its tab on the left edge |
 | `welcome`, `welcome-*` | Full-width welcome section below the menu. Colours: `--welcome-bg`, `--welcome-fg` |
-| `bounce-in`, `pop`, `pop-2`, `pop-3` | Parts marked `pop` bounce up when their `bounce-in` section scrolls into view (`is-visible` is set by the script in `src/pages/index.astro`). `pop-2` and `pop-3` start a little later |
+| `bounce-in`, `fade-in`, `pop`, `pop-2`, `pop-3` | Entrance animations on the home page. Parts marked `pop` move in when their section scrolls into view (`is-visible` is set by the script in `src/pages/index.astro`): `bounce-in` rises and bounces, `fade-in` gently fades in. `pop-2` and `pop-3` start a little later |
 | `topic`, `topic-flip`, `topic-title` | Picture beside text on the home page |
 | `topic-card` | Adds a box around the section with the photo gallery |
 | `quote-band` | Quote across the full width of the home page, text on the right |
-| `topic-center` | Key home section with no picture, centred and larger. Bounces in |
+| `topic-center` | Key home section with no picture: larger centred text on a beige band (`--band-bg`) across the window. Uses `fade-in` |
 | `home-image` | Home page photo, or its dashed placeholder |
 | `navbar` | Top navigation bar |
 | `nav-logos`, `nav-logo` | CORE and DLSU logos in the menu bar |

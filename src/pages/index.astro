@@ -47,7 +47,7 @@ const research = (PAGES.research.isActive === false ? [] : await getCollection("
                     <footer>{title}</footer>
                 </blockquote>
             ) : layout === "center" ? (
-                <section class="topic-center bounce-in">
+                <section class="topic-center fade-in">
                     <h2 class="topic-title pop">{title}</h2>
                     <div class="pop pop-2">
                         <Content />
@@ -85,7 +85,7 @@ const research = (PAGES.research.isActive === false ? [] : await getCollection("
 </BaseLayout>
 
 <script>
-    // Bounce: plays the bounce in each "bounce-in" section when you scroll to it.
+    // Plays the entrance animation of each "bounce-in" and "fade-in" section when you scroll to it.
     // A section resets once it is fully off screen,
     // and bounces in again once 40% of it is back in view.
     function watchBounces() {
@@ -99,7 +99,7 @@ const research = (PAGES.research.isActive === false ? [] : await getCollection("
             { threshold: [0, 0.4] },
         );
 
-        document.querySelectorAll(".bounce-in").forEach((section) => observer.observe(section));
+        document.querySelectorAll(".bounce-in, .fade-in").forEach((section) => observer.observe(section));
     }
 
     document.addEventListener("astro:page-load", watchBounces);

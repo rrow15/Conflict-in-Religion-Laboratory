@@ -41,7 +41,7 @@ const updates = [...news, ...posts]
     </button>
 
     <div class="side-panel-content" id="side-panel-content">
-        <section class="side-panel-lab">
+        <section>
             <h2>{lab?.name}</h2>
             <p class="body-sm flex items-center gap-1">
                 <Icon name="Institution" size={20} />
@@ -65,7 +65,7 @@ const updates = [...news, ...posts]
         </section>
 
         <section>
-            <h2>Join a study</h2>
+            <h2>Participate in our studies</h2>
 
             {studies.length === 0 && (
                 <p>No studies are looking for participants right now.</p>

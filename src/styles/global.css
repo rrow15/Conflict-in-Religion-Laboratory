@@ -22,6 +22,8 @@
     /* Welcome screen on the home page (same in light and dark mode) */
     --welcome-bg: #aaec95;
     --welcome-fg: #14291a;
+    /* Placeholder colours until the brand book arrives */
+    --band-bg: #eee3cf;
 }
 
 
@@ -429,21 +431,27 @@ a:hover,
     display: block;
 }
 
-/* Bounce: in a section with "bounce-in", each "pop" part rises and bounces
-   when the section scrolls into view ("is-visible" is set by the script in
-   src/pages/index.astro). "pop-2" and "pop-3" start a little later.
-   The global "reduced motion" rule turns this off for people who ask for less motion. */
+/* Entrance animations. The "pop" parts of a section move in when the section
+   scrolls into view ("is-visible" is set by the script in src/pages/index.astro).
+   "bounce-in": parts rise and bounce. "fade-in": parts gently fade in.
+   "pop-2" and "pop-3" start a little later.
+   The global "reduced motion" rule turns these off for people who ask for less motion. */
 .bounce-in.is-visible .pop {
     animation: bounceUp 0.9s cubic-bezier(0.3, 0.7, 0.4, 1) both;
 }
 
-.bounce-in.is-visible .pop-2 {
+.fade-in.is-visible .pop {
+    animation: fadeIn 0.9s ease-out both;
+}
+
+.is-visible .pop.pop-2 {
     animation-delay: 0.15s;
 }
 
-.bounce-in.is-visible .pop-3 {
+.is-visible .pop.pop-3 {
     animation-delay: 0.35s;
 }
+
 
 @keyframes bounceUp {
     0% {
@@ -555,10 +563,19 @@ a:hover,
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
-/* Key section on the home page: no picture, centred and larger */
+/* Key section on the home page: no picture, centred and larger,
+   on a beige band as wide as the window */
 .topic-center {
-    margin-block: 7rem;
+    margin-block: 5rem;
+    margin-inline: calc(50% - 50vw);
+    padding: 5rem max(1.75rem, calc(50vw - 33rem));
+    background: color-mix(in srgb, var(--band-bg) 70%, var(--background));
     text-align: center;
+}
+
+/* In dark mode, only a hint of beige so the light text stays readable */
+[data-theme=dark] .topic-center {
+    background: color-mix(in srgb, var(--band-bg) 12%, var(--background));
 }
 
 .topic-center .topic-title {
@@ -865,16 +882,23 @@ a:hover,
     margin-top: 0.75rem;
 }
 
-.side-panel-lab {
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border);
+/* A line between the parts of the panel (lab, studies, join, updates) */
+.side-panel-content > section + section {
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
 }
 
+/* Each open study in its own lightly tinted box */
 .side-panel-study {
     margin-top: 1rem;
     padding: 1rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-box);
+    background: color-mix(in srgb, var(--band-bg) 45%, var(--background));
+}
+
+[data-theme=dark] .side-panel-study {
+    background: color-mix(in srgb, var(--band-bg) 8%, var(--background));
 }
 
 .side-panel-study .flex {
