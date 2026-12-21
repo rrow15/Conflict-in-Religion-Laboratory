@@ -12,6 +12,11 @@ photo: /images/team/beatrice-maloles.jpg
 summary: Lab Manager and Project Lead of Catholic Nationalism and Women’s Health Study
 
 
+# Shown on the Team page card
+short_bio: "Master's student in Human Development at DLSU. Brings a background in anthropology to the study of how people develop."
+interests:
+  - "Positive youth development"
+
 research:
   - Positive Youth Development
 

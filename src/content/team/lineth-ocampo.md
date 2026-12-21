@@ -11,6 +11,12 @@ photo: /images/team/lineth-ocampo.jpg
 
 summary: Research Assistant for High-Cost Conversion 2
 
+# Shown on the Team page card
+short_bio: "Registered psychometrician and master's student in Clinical Psychology at DLSU. Interested in mental health and the experiences of vulnerable groups."
+interests:
+  - "Children's safety"
+  - "Youth development and religious education"
+
 research:
   - Sexual Abuse and Exploitation of Children
   - Parental Migration and Left-Behind Children

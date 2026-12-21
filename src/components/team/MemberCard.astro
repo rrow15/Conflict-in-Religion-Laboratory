@@ -6,20 +6,20 @@ interface Props {
 }
 
 const { member } = Astro.props;
-const { name, photo, position, summary, research } = member.data;
+const { name, photo, position, short_bio, summary, interests, research } = member.data;
+
+const bio = short_bio ?? summary;
+const topics = (interests ?? research ?? []).slice(0, 2);
 ---
 
-<a href={`${import.meta.env.BASE_URL}/team/${member.id}`} class="card-box card-box-row">
-    <img
-        src={`${import.meta.env.BASE_URL}${photo}`}
-        alt={name}
-        class="w-[140px] h-[140px] object-cover rounded-box shrink-0"
-    />
+{/* Team card: portrait photo beside the text (see "Team cards" in global.css) */}
+<a href={`${import.meta.env.BASE_URL}/team/${member.id}`} class="card-box card-box-row member-card">
+    <img src={`${import.meta.env.BASE_URL}${photo}`} alt={name} class="member-photo" />
 
-    <div class="flex flex-col gap-1">
+    <div class="flex flex-col gap-2">
         <h3>{name}</h3>
-        <p class="body-sm font-semibold">{position}</p>
-        {summary && <p>{summary}</p>}
-        {research && <p class="body-sm">{research.join(" • ")}</p>}
+        <p class="member-role">{position}</p>
+        {bio && <p>{bio}</p>}
+        {topics.length > 0 && <p class="body-sm">{topics.join(" • ")}</p>}
     </div>
 </a>

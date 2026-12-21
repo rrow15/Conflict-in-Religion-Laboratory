@@ -11,11 +11,9 @@ Pages are written as simple text files (Markdown). Most updates mean adding or e
 | To change... | Go to |
 | :--- | :--- |
 | Home page text and pictures | `src/content/home/` |
-| How much scrolling it takes to leave the welcome screen | `SCROLL_NEEDED` in `src/components/home/WelcomeScreen.astro` |
-| Footer text | The top of `src/content/bio/about.md` |
+| Lab description (side panel and footer) | The top of `src/content/bio/about.md` |
 | Studies in the Get involved panel | The `study` part of a file in `src/content/research/` |
-| "Joining the lab" | `src/content/bio/contact.md` |
-| Contact details | `src/content/bio/contact.md` |
+| Contact details and "Joining the lab" | `src/content/bio/contact.md` |
 | Team members | `src/content/team/` |
 | Research projects | `src/content/research/` |
 | Publications | `src/content/publications/` |
@@ -23,12 +21,13 @@ Pages are written as simple text files (Markdown). Most updates mean adding or e
 | Blog posts | `src/content/posts/` |
 | Home page photos | `public/gallery/` (shown in file name order) |
 | Other photos | `public/images/` |
+| Largest photo size in News and Blog | `MAX_SIZE` in `src/utils/photoSize.ts` |
 | Page titles, or turning a page on or off | `src/config/pages.ts` |
 | Menu links | `src/config/navigation.ts` |
 | DLSU logo and link | `university` in `src/config/site.ts` |
 | Social links | `src/config/social.ts` |
 | Site name and description | `src/config/site.ts` |
-| Colours | `src/config/themes.ts` |
+| Colours | `src/config/themes.ts` (the green welcome: `--welcome-bg` in `src/styles/global.css`) |
 | Fonts, spacing, cards and corners | `src/styles/global.css` |
 
 ## Adding content
@@ -67,10 +66,12 @@ group: "graduate"
 position: "Graduate Researcher"
 affiliation: "Conflict in Religion Laboratory"
 photo: "/images/team/full-name.jpg"
-summary: "One short sentence."
+short_bio: "One or two sentences for the Team page card."
+interests:
+  - "First interest for the card"
+  - "Second interest for the card"
 research:
-  - "First interest"
-  - "Second interest"
+  - "Full list of interests, for the profile page"
 order: 5
 ---
 
@@ -79,6 +80,8 @@ Write the biography here.
 
 - `group` must be one of `director`, `graduate`, `undergraduate`, `affiliate` or `alumni`.
 - `order` sets the position within the group. Lower numbers come first.
+- `short_bio` and `interests` are only for the card on the Team page. Keep to one or two of each. If you leave them out, the card uses `summary` and the first two `research` items.
+- The text below the `---` and the `research` list appear on the person's profile page.
 - You can also add lists for `education`, `current_projects`, `selected_publications` and `awards`.
 
 ### Research project
@@ -120,7 +123,7 @@ It appears in the **Get involved** panel on every page, with a link to the proje
 
 ### Home page section
 
-Each file in `src/content/home/` is one section. The lowest `order` is the green welcome screen. Add `gallery: true` to show the photo gallery beside the text instead of one picture.
+Each file in `src/content/home/` is one section. In `welcome.md`, `eyebrow` is the small greeting and `title` is the lab name. The lowest `order` is the green welcome section. Add `gallery: true` to show the photo gallery beside the text instead of one picture.
 
 ```yaml
 ---
@@ -134,6 +137,8 @@ Write the text here.
 ```
 
 Without `image`, a dashed placeholder box is shown.
+
+Add `layout: "center"` for a key section with no picture, centred and larger (see `why-conflict.md`). Add `layout: "quote"` to show a section as a quote across the page, with the `title` as its source. See `verse.md`.
 
 ### Publications and blog posts
 

@@ -11,6 +11,12 @@ photo: /images/team/darren-dumaop.jpg
 
 summary: Studies intergroup conflict and political psychology.
 
+# Shown on the Team page card
+short_bio: "Associate Professor and Associate Dean of the College of Liberal Arts at DLSU, and the lab's first director."
+interests:
+  - "Religious identity and transformation"
+  - "Religious pluralism"
+
 research:
   - Psychology of Irreligion, Secularism, & Humanism
   - Religion and Public Life, Power, & Social Influences

@@ -11,6 +11,12 @@ photo: /images/team/jan-domingo.jpg
 
 summary: Currently supports the lab’s data infrastructure by developing codebooks for our primary datasets and conducts exploratory analyses on the ISSP cross-national data.
 
+# Shown on the Team page card
+short_bio: "Undergraduate researcher at DLSU. Supports the lab's quantitative projects through data management and statistics."
+interests:
+  - "Religious fundamentalism and conflict"
+  - "Quantitative psychology"
+
 research:
   - Religious fundamentalism and intractable conflicts
   - Mindfulness in religious contexts

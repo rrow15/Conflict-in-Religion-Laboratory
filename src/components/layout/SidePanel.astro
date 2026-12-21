@@ -1,21 +1,31 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
+import Icon from "../ui/Icon.astro";
+import { PAGES, SOCIALS, SOCIAL_ICONS } from "../../config";
 import { formatFullDate } from "../../utils/adapters";
 
 const base = import.meta.env.BASE_URL;
 
+// Lab name, university and short description come from the top of src/content/bio/about.md.
+const lab = (await getEntry("bio", "about"))?.data;
+const activeSocials = SOCIALS.filter((social) => social.isActive);
+
+// Pages switched off in src/config/pages.ts are left out of the panel.
+const load = async (page: "research" | "news" | "blog", collection: "research" | "news" | "posts") =>
+    PAGES[page].isActive === false ? [] : ((await getCollection(collection)) as any[]);
+
 // Studies come from the "study" part of the files in src/content/research/.
-const studies = (await getCollection("research"))
+const studies = (await load("research", "research"))
     .filter((project) => project.data.study?.open)
     .sort((a, b) => a.data.order - b.data.order);
 
 // The three newest news stories and blog posts.
-const news = (await getCollection("news")).map((item) => ({
+const news = (await load("news", "news")).map((item) => ({
     title: item.data.title,
     date: item.data.date,
     href: `${base}/news#${item.id}`,
 }));
-const posts = (await getCollection("posts")).map((item) => ({
+const posts = (await load("blog", "posts")).map((item) => ({
     title: item.data.title,
     date: item.data.date,
     href: `${base}/blog/${item.id}`,
@@ -31,6 +41,29 @@ const updates = [...news, ...posts]
     </button>
 
     <div class="side-panel-content" id="side-panel-content">
+        <section class="side-panel-lab">
+            <h2>{lab?.name}</h2>
+            <p class="body-sm flex items-center gap-1">
+                <Icon name="Institution" size={20} />
+                {lab?.institution}
+            </p>
+            <p class="body-sm whitespace-pre-line">{lab?.shortBio}</p>
+            <div class="flex gap-1 mt-3">
+                {activeSocials.map((social) => (
+                    <a
+                        href={social.href}
+                        aria-label={social.linkTitle}
+                        title={social.linkTitle}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="btn-icon"
+                    >
+                        <Icon name={SOCIAL_ICONS[social.name] || social.name} size={16} />
+                    </a>
+                ))}
+            </div>
+        </section>
+
         <section>
             <h2>Join a study</h2>
 
@@ -58,13 +91,17 @@ const updates = [...news, ...posts]
             ))}
         </section>
 
-        <section>
-            <h2>Join the lab</h2>
-            <p>
-                Interested in becoming a research assistant?
-                <a href={`${base}/contact#joining-the-lab`}>See how to join</a>.
-            </p>
-        </section>
+        {
+            PAGES.contact.isActive !== false && (
+                <section>
+                    <h2>Join the lab</h2>
+                    <p>
+                        Interested in becoming a research assistant?
+                        <a href={`${base}/contact#joining-the-lab`}>See how to join</a>.
+                    </p>
+                </section>
+            )
+        }
 
         <section>
             <h2>Latest updates</h2>

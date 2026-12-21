@@ -11,6 +11,12 @@ photo: /images/team/constanza-vasquez.jpg
 
 summary: Currently a graduate student at DLSU, spearheading and assisting several CORE projects
 
+# Shown on the Team page card
+short_bio: "Chilean-registered psychologist and master's student in Clinical Psychology at DLSU. Studies how religious struggles and ideas of God affect mental health under stress."
+interests:
+  - "Clinical psychology of religion"
+  - "Religious trauma"
+
 research:
   - Clinical Psychology of Religion
   - Meaning Making

@@ -1,6 +1,8 @@
 ---
 # This is the green welcome section at the top of the home page.
-title: "Welcome to the Conflict in Religion Laboratory"
+# The small line above the lab name, and the lab name itself
+eyebrow: "Welcome to the"
+title: "Conflict in Religion Laboratory"
 order: 0
 # To add the photo, put it in public/images/ and remove the # from the next line:
 # image: "/images/welcome.jpg"

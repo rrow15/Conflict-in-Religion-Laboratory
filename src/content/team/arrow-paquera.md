@@ -1,7 +1,7 @@
 ---
 name: "Arrow Paquera"
-group: "graduate"
-position: "graduate"
+group: "undergraduate"
+position: "Undergraduate Member"
 affiliation: "Conflict in Religion Laboratory"
 photo: "/images/team/arrow-paquera.jpg"
 

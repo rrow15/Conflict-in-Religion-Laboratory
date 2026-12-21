@@ -34,50 +34,52 @@ const sortedEntries = entries.sort((a: any, b: any) => {
 ---
 
 <BaseLayout title={title}>
-    {
-        (title || subtitle) && (
-            <header class="page-header">
-                {title && <h1 class="page-title">{title}</h1>}
-                {subtitle && <p class="page-subtitle">{subtitle}</p>}
-            </header>
-        )
-    }
-
-    <section class="item-list">
+    <div class="container-narrow">
         {
-            sortedEntries.map((entry: any) => {
-                const item = getListingItem(entry);
-                return (
-                    <BaseItemCard
-                        {...item}
-                        href={`${import.meta.env.BASE_URL}/${collection}/${entry.id}`}
-                    />
-                );
-            })
+            (title || subtitle) && (
+                <header class="page-header">
+                    {title && <h1 class="page-title">{title}</h1>}
+                    {subtitle && <p class="page-subtitle">{subtitle}</p>}
+                </header>
+            )
         }
-    </section>
 
-    {
-        page && page.lastPage > 1 && (
-            <nav class="pagination">
-                {page.url.prev ? (
-                    <a href={page.url.prev} class="pagination-link">
-                        Newer
-                    </a>
-                ) : (
-                    <span class="pagination-inactive">Newer</span>
-                )}
-                <span class="pagination-info">
-                    Page {page.currentPage} of {page.lastPage}
-                </span>
-                {page.url.next ? (
-                    <a href={page.url.next} class="pagination-link">
-                        Older
-                    </a>
-                ) : (
-                    <span class="pagination-inactive">Older</span>
-                )}
-            </nav>
-        )
-    }
+        <section class="item-list">
+            {
+                sortedEntries.map((entry: any) => {
+                    const item = getListingItem(entry);
+                    return (
+                        <BaseItemCard
+                            {...item}
+                            href={`${import.meta.env.BASE_URL}/${collection}/${entry.id}`}
+                        />
+                    );
+                })
+            }
+        </section>
+
+        {
+            page && page.lastPage > 1 && (
+                <nav class="pagination">
+                    {page.url.prev ? (
+                        <a href={page.url.prev} class="pagination-link">
+                            Newer
+                        </a>
+                    ) : (
+                        <span class="pagination-inactive">Newer</span>
+                    )}
+                    <span class="pagination-info">
+                        Page {page.currentPage} of {page.lastPage}
+                    </span>
+                    {page.url.next ? (
+                        <a href={page.url.next} class="pagination-link">
+                            Older
+                        </a>
+                    ) : (
+                        <span class="pagination-inactive">Older</span>
+                    )}
+                </nav>
+            )
+        }
+    </div>
 </BaseLayout>

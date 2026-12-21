@@ -28,7 +28,7 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 ### Layout Classes
 | Class | Description |
 |-------|-------------|
-| `container-narrow` | Max-width 800px |
+| `container-narrow` | Centred column, max-width 800px. Put the page header inside it too |
 | `space-y-1` to `space-y-4` | Margin bottom scale (0.5-2rem) |
 | `gap-1` to `gap-4` | Gap scale |
 
@@ -39,8 +39,9 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 | `card-grid` | Grid that holds boxed cards |
 | `card-box` | Boxed card with border, accent border, soft shadow and lift on hover |
 | `card-box-row` | Add to `card-box` to put a photo beside the text |
+| `member-card`, `member-photo`, `member-role` | Team cards: larger text and a tall 4:5 photo kept to the top of the picture |
 | `media-item` | List item with room for a photo beside the text (add `has-image` when there is one) |
-| `media-image` | Cropped photo inside a `media-item` |
+| `media-image` | Photo inside a `media-item`, in its own shape. Size limit: `src/utils/photoSize.ts` |
 | `carousel`, `carousel-*` | Photo carousel on the home page |
 | `card-title` | Title link with hover effect |
 | `card-meta` | Metadata row with opacity |
@@ -57,15 +58,18 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 | Class | Description |
 |-------|-------------|
 | `side-panel`, `side-panel-*` | "Get involved" panel and its tab on the left edge |
-| `welcome`, `welcome-*` | Welcome section that fills the window below the menu. Colours: `--welcome-bg`, `--welcome-fg` |
+| `welcome`, `welcome-*` | Full-width welcome section below the menu. Colours: `--welcome-bg`, `--welcome-fg` |
+| `bounce-in`, `pop`, `pop-2`, `pop-3` | Parts marked `pop` bounce up when their `bounce-in` section scrolls into view (`is-visible` is set by the script in `src/pages/index.astro`). `pop-2` and `pop-3` start a little later |
 | `topic`, `topic-flip`, `topic-title` | Picture beside text on the home page |
 | `topic-card` | Adds a box around the section with the photo gallery |
+| `quote-band` | Quote across the full width of the home page, text on the right |
+| `topic-center` | Key home section with no picture, centred and larger. Bounces in |
 | `home-image` | Home page photo, or its dashed placeholder |
 | `navbar` | Top navigation bar |
 | `nav-logos`, `nav-logo` | CORE and DLSU logos in the menu bar |
 | `nav-links` | Nav link list |
 | `nav-link` | Nav link with active indicator |
-| `main-content` | Right content area wrapper |
+| `main-content` | Wraps the page content and footer |
 | `main-body` | Content padding container |
 | `footer` | Site footer |
 
@@ -86,10 +90,12 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 
 ## Layout
 
-### 2-Column Structure (Primary)
-- **Navbar:** Full width across the top, with the logo on the left.
+### One-Column Structure
+- **Navbar:** Full width across the top, with the DLSU and CORE logos on the left. On phones the links sit below the logos.
+- **Welcome (home only):** As wide as the window, below the navbar.
 - **"Get involved" panel:** Fixed to the left edge. Only the tab shows until it is hovered, tapped or focused.
-- **Right Main:** Scrollable content area. Max-width 800px for optimal reading line length.
+- **Page content:** Centred, up to 1152px wide. Long text uses `container-narrow` (800px) for readable lines.
+- **Footer:** Lab name, description, social links and the theme switch.
 - **Responsive:** Home page pictures stack above their text on small screens.
 
 ### Spacing (Compact)
@@ -127,7 +133,7 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 
 ### Hierarchy
 - **Page title:** 2rem to 3rem depending on screen width, font-weight 800, letter-spacing -0.02em, line-height 1
-- **Section heading (h2):** 1.25rem, font-weight 700, border-bottom 1px solid border
+- **Section heading (h2):** 1.25rem, font-weight 700
 - **Body text:** 0.95rem, line-height 1.65, opacity 0.92
 
 ---
@@ -135,7 +141,7 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 ## UI Components
 
 ### Flat Design
-- **No drop shadows**, except the soft shadow and lift when pointing at a `card-box`.
+- **No drop shadows**, except on `card-box` when pointed at, on `topic-card`, and on the open side panel.
 - **NO glassmorphism.**
 - NO heavy gradients.
 - Separation = 1px solid border OR subtle background variation.
@@ -181,16 +187,18 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 src/
 ├── components/
 │   ├── layout/
-│   │   ├── SidePanel.astro (uses .side-panel, .side-panel-*)
-│   │   ├── Navbar.astro        (uses .navbar, .nav-links, .nav-link, .btn-icon)
+│   │   ├── SidePanel.astro     (uses .side-panel, .side-panel-*)
+│   │   ├── Navbar.astro        (uses .navbar, .nav-logos, .nav-links, .nav-link)
 │   │   ├── RightMain.astro     (uses .main-content, .main-body)
 │   │   └── Footer.astro        (uses .footer)
 │   ├── content/
 │   │   └── ContentHeader.astro
 │   ├── home/
+│   │   ├── WelcomeSection.astro (uses .welcome, .welcome-*)
+│   │   ├── HomeImage.astro     (uses .home-image)
 │   │   └── PhotoCarousel.astro (uses .carousel, .carousel-*)
 │   ├── team/
-│   │   └── MemberCard.astro    (uses .card-box, .card-box-row)
+│   │   └── MemberCard.astro    (uses .card-box, .card-box-row, .member-*)
 │   └── ui/
 │       ├── BaseItemCard.astro  (uses .card, .card-title, .card-meta, .card-desc)
 │       ├── Tag.astro          (uses .tag)

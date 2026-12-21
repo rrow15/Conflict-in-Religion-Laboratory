@@ -12,7 +12,6 @@
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-accent: var(--accent);
-    --color-sidebar-bg: var(--sidebar-bg);
     --color-border: var(--border);
     --color-text-muted: var(--text-muted);
     --color-surface: var(--surface);
@@ -25,17 +24,6 @@
     --welcome-fg: #14291a;
 }
 
-
-/* --- Theme Variables --- */
-:root,
-html[data-theme="light"] {
-    --sidebar-bg: var(--background);
-}
-
-html[data-theme="dark"],
-html.dark {
-    --sidebar-bg: var(--background);
-}
 
 html {
     font-family: "Inter", system-ui, sans-serif;
@@ -160,7 +148,7 @@ a:hover,
 
 .container-narrow {
     max-width: 800px;
-    margin: 0;
+    margin-inline: auto;
 }
 
 .container-full {
@@ -331,6 +319,42 @@ a:hover,
     gap: 1.5rem;
 }
 
+/* Team cards: a tall photo frame (4 wide, 5 high) like most portraits,
+   kept to the top of the photo so heads are never cut off */
+.member-card {
+    gap: 1.75rem;
+    padding: 1.75rem;
+}
+
+.member-photo {
+    width: 180px;
+    aspect-ratio: 4 / 5;
+    flex-shrink: 0;
+    align-self: flex-start;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius-box);
+}
+
+.member-card h3 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+
+.member-role {
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.member-card p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.member-card .body-sm {
+    font-size: 0.95rem;
+}
+
 
 /* Photo beside text, in a list (news, blog) */
 .media-item {
@@ -345,100 +369,139 @@ a:hover,
 }
 
 .media-item.has-image {
-    grid-template-columns: clamp(260px, 38%, 400px) minmax(0, 1fr);
+    grid-template-columns: 300px minmax(0, 1fr);
 }
 
+/* Photos keep their own shape. The size limit is in src/utils/photoSize.ts */
 .media-image {
-    /* Grows with the text beside it, so both are the same height */
-    position: relative;
-    min-height: 18.75rem;
-    overflow: hidden;
-    border-radius: var(--radius-box);
+    align-self: center;
 }
 
 .media-image img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    border-radius: var(--radius-box);
 }
 
 
-/* Welcome (home): as wide as the window, and fills the height below the menu.
-   WelcomeScreen.astro sets --navbar-height and the scrolling. */
+/* Welcome (home): fills the screen below the menu, as wide as the window.
+   A small greeting, the lab name large, a short introduction, and a photo. */
 .welcome {
-    min-height: calc(100svh - var(--navbar-height, 4.5rem));
+    min-height: calc(100svh - 9.25rem);
     margin-inline: calc(50% - 50vw);
     display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 2rem 2.5rem 1.5rem;
+    padding: 3rem 1.75rem;
     background: var(--welcome-bg);
 }
 
 .welcome-content {
     flex: 1;
     display: grid;
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
     align-content: center;
     width: 100%;
-    max-width: 90rem;
+    max-width: 66rem;
     margin-inline: auto;
 }
 
-.welcome :is(h1, h2, p, button, .home-image-placeholder) {
+.welcome :is(h1, p, .home-image-placeholder) {
     color: var(--welcome-fg);
-}
-
-.welcome-title {
-    font-size: clamp(2rem, 5vw, 5rem);
-    line-height: 1.08;
-    margin-bottom: 1.5rem;
-}
-
-.welcome-text p {
-    font-size: 1.15rem;
-    max-width: 38rem;
     opacity: 1;
 }
 
-.welcome-button {
-    align-self: center;
-    padding: 0.5rem 1rem;
-    font-size: 0.95rem;
+.welcome-title {
+    font-size: clamp(2.75rem, 6.5vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.75rem;
+}
+
+.welcome-eyebrow {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
     font-weight: 600;
-    cursor: pointer;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+
+.welcome-name {
+    display: block;
+}
+
+/* Bounce: in a section with "bounce-in", each "pop" part rises and bounces
+   when the section scrolls into view ("is-visible" is set by the script in
+   src/pages/index.astro). "pop-2" and "pop-3" start a little later.
+   The global "reduced motion" rule turns this off for people who ask for less motion. */
+.bounce-in.is-visible .pop {
+    animation: bounceUp 0.9s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+
+.bounce-in.is-visible .pop-2 {
+    animation-delay: 0.15s;
+}
+
+.bounce-in.is-visible .pop-3 {
+    animation-delay: 0.35s;
+}
+
+@keyframes bounceUp {
+    0% {
+        opacity: 0;
+        transform: translateY(2.5rem);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-0.6rem);
+    }
+
+    80% {
+        transform: translateY(0.2rem);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-text p {
+    max-width: 34rem;
+    margin: 0;
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+    line-height: 1.65;
+}
+
+.welcome .home-image {
+    min-height: 16rem;
 }
 
 @media (min-width: 769px) {
     .welcome {
-        padding: 3rem 5rem 1.5rem;
+        padding: 3.5rem 3rem;
     }
 
     .welcome-content {
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
         gap: 4rem;
-        align-items: center;
+        align-items: stretch;
     }
-}
 
-/* Small screens: leave the picture out if there is no room for it */
-@media (max-width: 768px) and (max-height: 700px), (max-height: 450px) {
+    .welcome-content > div:first-child {
+        align-self: center;
+    }
+
     .welcome .home-image {
-        display: none;
+        height: 100%;
+        aspect-ratio: auto;
     }
 }
 
-/* Phones held sideways */
-@media (max-height: 450px) {
+/* Menu bar is one row on larger screens */
+@media (min-width: 1025px) {
     .welcome {
-        padding-block: 1rem 0.5rem;
-    }
-
-    .welcome-title {
-        font-size: 1.75rem;
-        margin-bottom: 0.75rem;
+        min-height: calc(100svh - 4.5rem);
     }
 }
 
@@ -449,10 +512,6 @@ a:hover,
     aspect-ratio: 3 / 2;
     object-fit: cover;
     border-radius: var(--radius-box);
-}
-
-.welcome .home-image {
-    max-height: 60vh;
 }
 
 .home-image-placeholder {
@@ -496,6 +555,50 @@ a:hover,
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
+/* Key section on the home page: no picture, centred and larger */
+.topic-center {
+    margin-block: 7rem;
+    text-align: center;
+}
+
+.topic-center .topic-title {
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    line-height: 1.1;
+}
+
+.topic-center p {
+    max-width: 48rem;
+    margin-inline: auto;
+    font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+    line-height: 1.65;
+}
+
+/* Quote band, as wide as the window, with the text on the right */
+.quote-band {
+    margin-block: 5rem;
+    margin-inline: calc(50% - 50vw);
+    padding: 4rem max(3rem, calc(50vw - 33rem));
+    background: var(--welcome-fg);
+    text-align: right;
+}
+
+.quote-band p {
+    max-width: 44rem;
+    margin-left: auto;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--welcome-bg);
+    opacity: 1;
+}
+
+.quote-band footer {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    color: var(--welcome-bg);
+}
+
 .topic-list {
     margin: 5rem 0 3rem;
 }
@@ -509,6 +612,15 @@ a:hover,
 
     .topic-flip > :first-child {
         order: 2;
+    }
+
+    /* The gallery gets more room than its text */
+    .topic-card {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+
+    .topic-card.topic-flip {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     }
 }
 
@@ -751,6 +863,11 @@ a:hover,
 
 .side-panel-content p {
     margin-top: 0.75rem;
+}
+
+.side-panel-lab {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
 }
 
 .side-panel-study {
@@ -1225,6 +1342,10 @@ a:hover,
    =========================================== */
 
 @media (max-width: 768px) {
+    .card-box-row {
+        flex-direction: column;
+    }
+
     .carousel-button {
         width: 2.1rem;
         height: 2.1rem;
@@ -1235,9 +1356,8 @@ a:hover,
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .media-image {
-        min-height: 0;
-        aspect-ratio: 4 / 3;
+    .media-image img {
+        width: 100%;
     }
 
     .main-body {

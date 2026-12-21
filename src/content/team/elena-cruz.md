@@ -11,6 +11,12 @@ photo: /images/team/elena-cruz.jpg
 
 summary: Currently a PhD candidate at DLSU, co-authoring conversion studies in CORE Lab
 
+# Shown on the Team page card
+short_bio: "PhD candidate at DLSU and psychology teacher. Works with Filipino psychological traditions, especially loob and kapwa."
+interests:
+  - "Indigenous Filipino psychology"
+  - "Culture, religion and politics"
+
 research:
   - Cultural issues in religion and politics
   - Indigenous psychology of the Filipino

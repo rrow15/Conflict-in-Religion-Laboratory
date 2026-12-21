@@ -3,11 +3,11 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { PAGES } from "../config";
 import HomeImage from "../components/home/HomeImage.astro";
-import WelcomeScreen from "../components/home/WelcomeScreen.astro";
+import WelcomeSection from "../components/home/WelcomeSection.astro";
 import PhotoCarousel from "../components/home/PhotoCarousel.astro";
 
 // All home page text is in src/content/home/. The file with the lowest "order"
-// is the welcome screen. The rest are the picture-and-text sections below it.
+// is the welcome section. The rest are the picture-and-text sections below it.
 const entries = await getCollection("home");
 entries.sort((a, b) => a.data.order - b.data.order);
 
@@ -18,44 +18,89 @@ const [welcome, ...topics] = await Promise.all(
     })),
 );
 
-const research = (await getCollection("research"))
+// Picture sections take turns: picture left, then picture right.
+// Centred and quote sections are skipped when counting.
+const isFlipped = (index: number) =>
+    topics.slice(0, index).filter((topic) => topic.layout === "topic").length % 2 === 1;
+
+const research = (PAGES.research.isActive === false ? [] : await getCollection("research"))
     .filter((project) => project.data.featured)
     .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout title={PAGES.home.title}>
-    <WelcomeScreen
+    <WelcomeSection
         slot="welcome"
+        eyebrow={welcome.eyebrow}
         title={welcome.title}
         image={welcome.image}
         image_alt={welcome.image_alt}
     >
         <welcome.Content />
-    </WelcomeScreen>
+    </WelcomeSection>
 
     {
-        topics.map(({ title, image, image_alt, gallery, Content }, index) => (
-            <section class:list={["topic", { "topic-flip": index % 2 === 1, "topic-card": gallery }]}>
-                {gallery ? <PhotoCarousel /> : <HomeImage image={image} alt={image_alt} />}
-
-                <div>
-                    <h2 class="topic-title">{title}</h2>
+        topics.map(({ title, image, image_alt, gallery, layout, Content }, index) =>
+            layout === "quote" ? (
+                <blockquote class="quote-band">
                     <Content />
-                </div>
-            </section>
-        ))
+                    <footer>{title}</footer>
+                </blockquote>
+            ) : layout === "center" ? (
+                <section class="topic-center bounce-in">
+                    <h2 class="topic-title pop">{title}</h2>
+                    <div class="pop pop-2">
+                        <Content />
+                    </div>
+                </section>
+            ) : (
+                <section class:list={["topic", { "topic-flip": isFlipped(index), "topic-card": gallery }]}>
+                    {gallery ? <PhotoCarousel /> : <HomeImage image={image} alt={image_alt} />}
+
+                    <div>
+                        <h2 class="topic-title">{title}</h2>
+                        <Content />
+                    </div>
+                </section>
+            ),
+        )
     }
 
-    <section class="topic-list">
-        <h2 class="topic-title">What we study</h2>
+    {
+        research.length > 0 && (
+            <section class="topic-list">
+                <h2 class="topic-title">What we study</h2>
 
-        <div class="card-grid">
-            {research.map((project) => (
-                <a href={`${import.meta.env.BASE_URL}/research/${project.id}`} class="card-box">
-                    <h3>{project.data.title}</h3>
-                    <p>{project.data.summary}</p>
-                </a>
-            ))}
-        </div>
-    </section>
+                <div class="card-grid">
+                    {research.map((project) => (
+                        <a href={`${import.meta.env.BASE_URL}/research/${project.id}`} class="card-box">
+                            <h3>{project.data.title}</h3>
+                            <p>{project.data.summary}</p>
+                        </a>
+                    ))}
+                </div>
+            </section>
+        )
+    }
 </BaseLayout>
+
+<script>
+    // Bounce: plays the bounce in each "bounce-in" section when you scroll to it.
+    // A section resets once it is fully off screen,
+    // and bounces in again once 40% of it is back in view.
+    function watchBounces() {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.intersectionRatio === 0) entry.target.classList.remove("is-visible");
+                    else if (entry.intersectionRatio >= 0.4) entry.target.classList.add("is-visible");
+                }
+            },
+            { threshold: [0, 0.4] },
+        );
+
+        document.querySelectorAll(".bounce-in").forEach((section) => observer.observe(section));
+    }
+
+    document.addEventListener("astro:page-load", watchBounces);
+</script>

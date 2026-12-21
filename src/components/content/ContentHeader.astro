@@ -9,7 +9,7 @@ interface Props {
 const { title, meta = [] } = Astro.props;
 ---
 
-<header class="page-header container-narrow">
+<header class="page-header">
     {title && <h1 class="page-title">{title}</h1>}
     {
         meta.length > 0 && (

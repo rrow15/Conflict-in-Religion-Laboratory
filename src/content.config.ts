@@ -92,11 +92,16 @@ const home = defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/home" }),
     schema: z.object({
         title: z.string(),
+        // Small line above the title (welcome section only)
+        eyebrow: z.string().optional(),
         order: z.number(),
         image: z.string().optional(),
         image_alt: z.string().optional(),
         // true shows the photo gallery here instead of a single picture
         gallery: z.boolean().default(false),
+        // "topic": picture beside text. "center": no picture, centred and larger.
+        // "quote": a band across the page, with the title shown as the source.
+        layout: z.enum(["topic", "center", "quote"]).default("topic"),
     }),
 });
 
@@ -154,6 +159,12 @@ const team = defineCollection({
         office: z.string().optional(),
 
         photo: z.string(),
+
+        // Team page card: 1-2 sentences and 1-2 interests.
+        // If left out, the card uses summary and the first two research items.
+        short_bio: z.string().optional(),
+
+        interests: z.array(z.string()).optional(),
 
         summary: z.string().optional(),
 
