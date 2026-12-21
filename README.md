@@ -161,23 +161,11 @@ Run `npm install` once. Then `npm run dev` starts a preview that updates as you 
 | `npm run build` | Builds the finished site and reports errors |
 | `npm run preview` | Shows the finished site after a build |
 
-Messages about "No files found" for talks, projects, teaching and the CV are normal. Those sections are empty and switched off.
-
 ## Publishing
 
 Anything pushed to the `main` branch is published to GitHub Pages automatically. To make a larger change safely, work on another branch, check it in the preview, and then merge it into `main`.
 
 If something is wrong, such as an unknown news `type`, the build stops and the live site stays as it was. The error appears in the repository's **Actions** tab on GitHub.
-
-## Sections that are switched off
-
-Talks, Projects, Teaching and CV came with the template and are ready to use. To turn one on:
-
-1. Add content to its folder in `src/content/`. For the CV, add `src/content/cv.md`.
-2. Set it to `isActive: true` in `src/config/pages.ts`.
-3. Add a link in `src/config/navigation.ts`.
-
-Samples are in `example_contents/`.
 
 ## How the project is organized
 

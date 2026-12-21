@@ -18,18 +18,6 @@ const publications = defineCollection({
     }),
 });
 
-const talks = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/talks" }),
-    schema: z.object({
-        title: z.string(),
-        date: z.string().optional(),
-        event: z.string().optional(),
-        external_url: z.string().optional(),
-        description: z.string().optional(),
-        tags: z.array(z.string()).optional(),
-        image: z.string().optional(),
-    }),
-});
 
 const news = defineCollection({
     loader: glob({
@@ -65,16 +53,6 @@ const posts = defineCollection({
     }),
 });
 
-const teaching = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/teaching" }),
-    schema: z.object({
-        title: z.string(),
-        institution: z.string().optional(),
-        description: z.string().optional(),
-        tags: z.array(z.string()).optional(),
-        external_url: z.string().url().optional(),
-    }),
-});
 
 const bio = defineCollection({
     loader: glob({
@@ -105,37 +83,7 @@ const home = defineCollection({
     }),
 });
 
-const projects = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
-    schema: z.object({
-        title: z.string(),
-        description: z.string().optional(),
-        tags: z.array(z.string()).optional(),
-        external_url: z.string().optional(),
-        image: z.string().optional(),
-    }),
-});
 
-const cv = defineCollection({
-    loader: glob({ pattern: "cv.md", base: "./src/content" }),
-    schema: z.object({
-        name: z.string(),
-        title: z.string(),
-        experience: z.array(z.object({
-            role: z.string(),
-            institution: z.string(),
-            period: z.string(),
-            description: z.string(),
-        })).optional(),
-        education: z.array(z.object({
-            degree: z.string(),
-            institution: z.string(),
-            period: z.string(),
-            thesis: z.string().optional(),
-            description: z.string().optional(),
-        })).optional(),
-    }),
-});
 
 const team = defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/team" }),
@@ -238,11 +186,7 @@ const research = defineCollection({
 
 export const collections = {
     publications,
-    talks,
     posts,
-    projects,
-    cv,
-    teaching,
     team,
     research,
     bio,

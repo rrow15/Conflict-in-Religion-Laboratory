@@ -10,10 +10,10 @@
 
 ## Architecture
 - **Barrel files:** `src/config/index.ts`, `src/types/index.ts`
-- **Content:** `src/content/` - Add `.md` files to subdirectories (team/, research/, publications/, news/, posts/, talks/, projects/, teaching/). `home/` holds the home page sections. `bio/` holds the lab description in the side panel and footer (`about.md` frontmatter) and contact text. Blog posts live in `posts/` but are shown at `/blog`.
+- **Content:** `src/content/` - Add `.md` files to subdirectories (team/, research/, publications/, news/, posts/). `home/` holds the home page sections. `bio/` holds the lab description in the side panel and footer (`about.md` frontmatter) and contact text. Blog posts live in `posts/` but are shown at `/blog`.
 - **Schemas:** `src/content.config.ts` - Allowed frontmatter fields for each content type
 - **Config:** `src/config/` - site.ts (SITE, THEME_CONFIG, SETTINGS, ANALYTICS), pages.ts (PAGES), navigation.ts (NAV_LINKS), social.ts (SOCIALS), themes.ts
-- **Types:** `src/types/` - content.ts (CVItem, etc.), display.ts (ListingItem, DetailItem), config.ts, themes.ts
+- **Types:** `src/types/` - content.ts (Bio, Publication, etc.), display.ts (ListingItem, DetailItem), config.ts, themes.ts
 - **Styles:** `src/styles/global.css` - Theme colors, base styles
 - **Assets:** `src/assets/icons.ts` - Icon definitions
 
@@ -33,7 +33,6 @@
 
 ## Notes
 - Pushing to `main` publishes to GitHub Pages (`.github/workflows/deploy.yml`)
-- Talks, projects, teaching and CV are switched off in `pages.ts` and have no content, so "No files found" build warnings are expected
 - Tailwind CSS v4 uses `@tailwindcss/vite` plugin (no tailwind.config.js)
 - LaTeX math rendering via remark-math/rehype-katex
 - Analytics supported via GA4 (`ga4Id`) and Umami (`umami.websiteId`) — configure in `src/config/site.ts`

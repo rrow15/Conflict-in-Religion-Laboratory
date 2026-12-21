@@ -47,6 +47,9 @@ const research = (PAGES.research.isActive === false ? [] : await getCollection("
                     <footer>{title}</footer>
                 </blockquote>
             ) : layout === "center" ? (
+                // The fade-in is tied to the "center" layout for now.
+                // TODO: consider a separate "animate" setting in the home .md files,
+                // so any section can switch its animation on or off whatever its layout.
                 <section class="topic-center fade-in">
                     <h2 class="topic-title pop">{title}</h2>
                     <div class="pop pop-2">

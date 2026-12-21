@@ -1,7 +1,8 @@
 ---
 title: "Why conflict?"
 order: 3
-# No picture: shown centred, as a key section
+# No picture: shown centred, as a key section.
+# "center" also gives the beige band and the fade-in animation (see src/pages/index.astro).
 layout: "center"
 ---
 
