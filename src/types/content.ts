@@ -21,5 +21,6 @@ export interface Publication extends BasePage {
   author?: string;
   journal?: string;
   external_url?: string;
+  free_url?: string;
 }
 

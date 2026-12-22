@@ -18,15 +18,15 @@ steps:
 answers:
   low:
     reply: "You're not alone. Religion can hurt as well as help."
-    facts: [trauma, harm, helps, philippines]
+    facts: [trauma, harm, divided, helps, philippines]
   middle:
     reply: "Most people's experience is a mix of both."
-    facts: [harm, helps, trauma, philippines]
+    facts: [harm, divided, helps, trauma, philippines]
   high:
     reply: "For many people, religion brings meaning and belonging."
-    facts: [helps, philippines, harm, trauma]
+    facts: [helps, philippines, divided, harm, trauma]
 
-# PLACEHOLDER FACTS: to be checked and approved by the lab before relying on them.
+# Facts approved December 2026. Check the source before changing a number.
 facts:
   trauma:
     text: "In one US study, about 1 in 3 adults said they had experienced religious trauma at some point in their lives."
@@ -38,6 +38,10 @@ facts:
     url: "https://www.ipsos.com/en/global-study-shows-half-think-religion-does-more-harm-good"
   helps:
     text: "Across 36 countries, a typical 77% of adults say religion mostly helps their society. About 19% say it mostly hurts."
+    source: "Pew Research Center, 2024 surveys"
+    url: "https://www.pewresearch.org/global/2025/01/28/what-impact-do-people-around-the-world-think-religion-has-on-their-society/"
+  divided:
+    text: "Views depend a lot on where you live. In Australia, the Netherlands, Sweden and the UK, around half or more say religion hurts their society. In Indonesia, 95% say it encourages tolerance."
     source: "Pew Research Center, 2024 surveys"
     url: "https://www.pewresearch.org/global/2025/01/28/what-impact-do-people-around-the-world-think-religion-has-on-their-society/"
   philippines:

@@ -10,6 +10,8 @@ const publications = defineCollection({
         date: z.string().optional(),
         journal: z.string().optional(),
         external_url: z.string().optional(),
+        // A free-to-read link, if there is one. The "Read paper" button uses it instead of external_url.
+        free_url: z.string().optional(),
         image: z.string().optional(),
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),

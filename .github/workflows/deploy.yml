@@ -3,7 +3,19 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ main ]
+    # Changes to these notes alone don't change the site, so they don't redeploy it
+    paths-ignore:
+      - "README.md"
+      - "AGENTS.md"
+      - "DESIGN-GUIDE.md"
+      - "example_contents/**"
   workflow_dispatch:
+
+# One deploy at a time: a running deploy finishes, and if several pushes are
+# waiting, only the newest one is deployed
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 permissions:
   contents: read

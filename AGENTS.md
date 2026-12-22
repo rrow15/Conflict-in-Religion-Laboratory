@@ -32,7 +32,7 @@
 - **Theme config:** Use `THEME_CONFIG` for theme settings (lightAndDark, themeLight, themeDark)
 
 ## Notes
-- Pushing to `main` publishes to GitHub Pages (`.github/workflows/deploy.yml`)
+- Pushing to `main` publishes to GitHub Pages (`.github/workflows/deploy.yml`). Pushes that only change README.md, AGENTS.md, DESIGN-GUIDE.md or example_contents/ do not redeploy
 - Tailwind CSS v4 uses `@tailwindcss/vite` plugin (no tailwind.config.js)
 - LaTeX math rendering via remark-math/rehype-katex
 - Analytics supported via GA4 (`ga4Id`) and Umami (`umami.websiteId`) — configure in `src/config/site.ts`

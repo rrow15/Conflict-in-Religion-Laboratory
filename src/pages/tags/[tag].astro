@@ -33,7 +33,7 @@ const content = await getContentByTag(tagName);
                     authors: item.data.author,
                     extraInput: item.data.journal || item.data.event || item.data.institution,
                     tags: item.data.tags,
-                    externalUrl: item.data.external_url,
+                    externalUrl: item.data.free_url ?? item.data.external_url,
                 };
                 // Blog posts live in the "posts" folder but are shown at /blog
                 const section = item.collection === "posts" ? "blog" : item.collection;

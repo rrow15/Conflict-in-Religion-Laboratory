@@ -27,7 +27,8 @@ export function getListingItem(entry: any, collection?: string): ListingItem {
         authors: d.author,
         extraInput: d.journal || d.event || d.institution,
         tags: d.tags || [],
-        externalUrl: d.external_url,
+        // The free-to-read link when there is one, otherwise the publisher or DOI link
+        externalUrl: d.free_url ?? d.external_url,
         image: d.image,
     };
 }

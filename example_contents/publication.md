@@ -4,6 +4,7 @@ author: "A. Author et al."
 date: "2026-04-19"
 journal: "Name of the Journal (Optional)"
 external_url: "https://example.com/publisher-link (Optional)"
+free_url: "https://example.com/free-to-read-link (Optional: used instead of external_url when given)"
 tags:
   - "Physics"
   - "Philosophy"
