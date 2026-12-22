@@ -37,3 +37,4 @@
 - LaTeX math rendering via remark-math/rehype-katex
 - Analytics supported via GA4 (`ga4Id`) and Umami (`umami.websiteId`) — configure in `src/config/site.ts`
 - No lint/typecheck scripts configured
+- Commits use the GitHub profile set in this repo's git settings (user.name and user.email). Do not add Co-Authored-By lines
