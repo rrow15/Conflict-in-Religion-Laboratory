@@ -1,6 +1,6 @@
 ---
 title: "What we're here to do"
-order: 4
+order: 5
 # Shows the photos in public/gallery/ beside this text
 gallery: true
 ---

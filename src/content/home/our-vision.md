@@ -1,6 +1,6 @@
 ---
 title: "The world we're working toward"
-order: 5
+order: 6
 # image: "/images/our-vision.jpg"
 image_alt: "A diverse community in the Philippines"
 ---

@@ -63,6 +63,7 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 | `topic`, `topic-flip`, `topic-title` | Picture beside text on the home page |
 | `topic-card` | Adds a box around the section with the photo gallery |
 | `quote-band` | Quote across the full width of the home page, text on the right |
+| `experience`, `experience-*` | Question on the home page, answered by tapping one of five dots, with fact cards that appear one at a time |
 | `topic-center` | Key home section with no picture: larger centred text on a beige band (`--band-bg`) across the window. Uses `fade-in` |
 | `home-image` | Home page photo, or its dashed placeholder |
 | `navbar` | Top navigation bar |
@@ -195,6 +196,7 @@ src/
 │   │   └── ContentHeader.astro
 │   ├── home/
 │   │   ├── WelcomeSection.astro (uses .welcome, .welcome-*)
+│   │   ├── ExperienceSlider.astro (uses .experience, .experience-*)
 │   │   ├── HomeImage.astro     (uses .home-image)
 │   │   └── PhotoCarousel.astro (uses .carousel, .carousel-*)
 │   ├── team/

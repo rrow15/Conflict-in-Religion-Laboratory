@@ -5,6 +5,7 @@ import { PAGES } from "../config";
 import HomeImage from "../components/home/HomeImage.astro";
 import WelcomeSection from "../components/home/WelcomeSection.astro";
 import PhotoCarousel from "../components/home/PhotoCarousel.astro";
+import ExperienceSlider from "../components/home/ExperienceSlider.astro";
 
 // All home page text is in src/content/home/. The file with the lowest "order"
 // is the welcome section. The rest are the picture-and-text sections below it.
@@ -40,8 +41,12 @@ const research = (PAGES.research.isActive === false ? [] : await getCollection("
     </WelcomeSection>
 
     {
-        topics.map(({ title, image, image_alt, gallery, layout, Content }, index) =>
-            layout === "quote" ? (
+        topics.map(({ title, image, image_alt, gallery, layout, steps, answers, facts, Content }, index) =>
+            layout === "slider" && steps && answers && facts ? (
+                <ExperienceSlider title={title} steps={steps} answers={answers} facts={facts}>
+                    <Content />
+                </ExperienceSlider>
+            ) : layout === "quote" ? (
                 <blockquote class="quote-band">
                     <Content />
                     <footer>{title}</footer>

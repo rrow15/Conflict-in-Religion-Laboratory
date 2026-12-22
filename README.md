@@ -140,6 +140,8 @@ Without `image`, a dashed placeholder box is shown.
 
 Add `layout: "center"` for a key section with no picture, centred and larger (see `why-conflict.md`). Add `layout: "quote"` to show a section as a quote across the page, with the `title` as its source. See `verse.md`.
 
+`experience.md` uses `layout: "slider"`: its `title` is a question answered by tapping one of five dots, and each answer brings up a reply and then facts, one at a time. Edit the five answers, replies and facts in that file. The facts are placeholders until the lab approves them. Nothing visitors choose is saved.
+
 ### Publications and blog posts
 
 See `example_contents/publication.md` and `example_contents/post.md` for samples.

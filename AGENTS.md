@@ -19,7 +19,7 @@
 
 ## Key Constraints
 - **No `<style>` in `.astro` files** - Use global.css and Tailwind classes in components
-- **Layout:** Navbar across the top, then the page, then the footer. `SidePanel.astro` ("Get involved") slides over the page from a tab on the left edge. It shows the lab description, then research projects with `study.open: true` and the newest news and posts. The home page starts with a full-width welcome section below the navbar (`WelcomeSection.astro`). Home sections use `layout`: `topic` (picture beside text), `center` or `quote`
+- **Layout:** Navbar across the top, then the page, then the footer. `SidePanel.astro` ("Get involved") slides over the page from a tab on the left edge. It shows the lab description, then research projects with `study.open: true` and the newest news and posts. The home page starts with a full-width welcome section below the navbar (`WelcomeSection.astro`). Home sections use `layout`: `topic` (picture beside text), `center`, `quote` or `slider` (`ExperienceSlider.astro`: a question answered by tapping one of five dots, then facts; nothing is stored)
 - **Site prefix:** The site is served under `/Conflict-in-Religion-Laboratory`. Start internal links and image paths with `${import.meta.env.BASE_URL}`
 - **Page titles and switches:** Read `title`, `subtitle` and `isActive` from `PAGES`; do not type titles into pages
 - **Reuse shared styles:** Use the classes in DESIGN-GUIDE.md (`card-box`, `media-item`, `page-title`, etc.) and theme variables; no fixed colours

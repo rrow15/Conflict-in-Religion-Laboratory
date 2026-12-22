@@ -79,7 +79,27 @@ const home = defineCollection({
         gallery: z.boolean().default(false),
         // "topic": picture beside text. "center": no picture, centred and larger.
         // "quote": a band across the page, with the title shown as the source.
-        layout: z.enum(["topic", "center", "quote"]).default("topic"),
+        // "slider": the title is a question answered by tapping one of five dots, followed by facts.
+        layout: z.enum(["topic", "center", "quote", "slider"]).default("topic"),
+
+        // Slider sections only (see experience.md)
+        // The five answers, from one end to the other
+        steps: z.array(z.string()).length(5).optional(),
+        // What follows each kind of answer: a reply, then facts in this order
+        answers: z
+            .object({
+                low: z.object({ reply: z.string(), facts: z.array(z.string()) }),
+                middle: z.object({ reply: z.string(), facts: z.array(z.string()) }),
+                high: z.object({ reply: z.string(), facts: z.array(z.string()) }),
+            })
+            .optional(),
+        // The facts, by name, with where they come from
+        facts: z
+            .record(
+                z.string(),
+                z.object({ text: z.string(), source: z.string(), url: z.string().url().optional() }),
+            )
+            .optional(),
     }),
 });
 

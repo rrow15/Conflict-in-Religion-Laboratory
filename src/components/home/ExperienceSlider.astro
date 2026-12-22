@@ -1,0 +1,128 @@
+---
+// A question answered by tapping one of five dots on a line. The answer brings up a reply and a first fact,
+// then "Next fact" adds the next fact below, until there are none left.
+// Nothing is saved or sent anywhere: it all happens in the visitor's browser.
+// The wording lives in src/content/home/experience.md.
+
+interface Fact {
+    text: string;
+    source: string;
+    url?: string;
+}
+
+interface Answer {
+    reply: string;
+    facts: string[];
+}
+
+interface Props {
+    title: string;
+    steps: string[];
+    answers: { low: Answer; middle: Answer; high: Answer };
+    facts: Record<string, Fact>;
+}
+
+const { title, steps, answers, facts } = Astro.props;
+---
+
+<section class="experience" data-experience data-answers={JSON.stringify(answers)}>
+    <h2 class="topic-title">{title}</h2>
+    <div class="experience-intro">
+        <slot />
+    </div>
+
+    {/* Five dots on a line: each is a radio button with its label underneath */}
+    <fieldset class="experience-scale">
+        <legend class="sr-only">{title}</legend>
+        {
+            steps.map((step, index) => (
+                <label class="experience-step">
+                    <input type="radio" name="experience-answer" value={index} class="experience-dot" />
+                    <span>{step}</span>
+                </label>
+            ))
+        }
+    </fieldset>
+
+    <div class="experience-stack" aria-live="polite"></div>
+    <button type="button" class="btn experience-more" hidden>Next fact</button>
+
+    {/* One hidden card per fact, copied into the stack when it is shown */}
+    <div class="experience-facts" hidden>
+        {
+            Object.entries(facts).map(([name, fact]) => (
+                <div class="experience-card animate-in" data-fact={name}>
+                    <p>{fact.text}</p>
+                    <p class="body-sm">
+                        Source:{" "}
+                        {fact.url ? (
+                            <a href={fact.url} target="_blank" rel="noopener noreferrer">
+                                {fact.source}
+                            </a>
+                        ) : (
+                            fact.source
+                        )}
+                    </p>
+                </div>
+            ))
+        }
+    </div>
+</section>
+
+<script>
+    type Group = "low" | "middle" | "high";
+
+    function initExperience() {
+        document.querySelectorAll<HTMLElement>("[data-experience]").forEach((section) => {
+            if (section.dataset.ready) return;
+            section.dataset.ready = "true";
+
+            const dots = section.querySelectorAll<HTMLInputElement>(".experience-dot");
+            const stack = section.querySelector<HTMLElement>(".experience-stack")!;
+            const more = section.querySelector<HTMLButtonElement>(".experience-more")!;
+            const answers = JSON.parse(section.dataset.answers ?? "{}");
+
+            let group: Group | "" = "";
+            let waiting: string[] = [];
+
+            // Steps 0-1 are "low", step 2 is "middle", steps 3-4 are "high"
+            const groupOf = (step: number): Group => (step <= 1 ? "low" : step === 2 ? "middle" : "high");
+
+            // Adds the next fact card to the stack, with the reply on top of the first one
+            const showNextFact = (reply?: string) => {
+                const name = waiting.shift();
+                const original = section.querySelector<HTMLElement>(`.experience-facts [data-fact="${name}"]`);
+                const card = original?.cloneNode(true) as HTMLElement | undefined;
+
+                if (card) {
+                    if (reply) {
+                        const line = document.createElement("p");
+                        line.className = "experience-reply";
+                        line.textContent = reply;
+                        card.prepend(line);
+                    }
+                    stack.append(card);
+                }
+
+                more.hidden = waiting.length === 0;
+                (more.hidden ? card : more)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            };
+
+            // A new kind of answer starts the facts again; the same kind keeps them
+            const answer = (dot: HTMLInputElement) => {
+                const next = groupOf(Number(dot.value));
+                if (next === group) return;
+
+                group = next;
+                waiting = [...answers[group].facts];
+                stack.replaceChildren();
+                showNextFact(answers[group].reply);
+            };
+
+            dots.forEach((dot) => dot.addEventListener("change", () => answer(dot)));
+            more.addEventListener("click", () => showNextFact());
+        });
+    }
+
+    document.addEventListener("astro:page-load", initExperience);
+</script>
