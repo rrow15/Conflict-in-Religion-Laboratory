@@ -321,6 +321,11 @@ a:hover,
     gap: 1.5rem;
 }
 
+/* Team page: a little less space under the title, so the director's card fits on screen */
+.page-header.team-header {
+    margin-bottom: 1rem;
+}
+
 /* Team page: three cards in a row on a laptop, two on a tablet, one on a phone,
    with room between them */
 .team-grid {
@@ -329,16 +334,24 @@ a:hover,
     gap: 2.5rem 3rem;
 }
 
-/* Team cards: photo on top, kept to the top of the picture so heads are never cut off.
-   Small enough that a whole card (photo and bio) fits on a laptop screen. */
+/* Team cards: a small tall photo (4 wide, 5 high) beside the name and role,
+   then the whole short bio below. Short enough to read a card at once on a laptop. */
 .member-card {
     gap: 1rem;
-    padding: 1rem;
+    padding: 1.25rem;
+}
+
+/* Name and role start level with the top of the photo */
+.member-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
 }
 
 .member-photo {
-    width: 100%;
-    aspect-ratio: 1 / 1;
+    width: 140px;
+    flex-shrink: 0;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: top;
     border-radius: var(--radius-box);
@@ -363,41 +376,40 @@ a:hover,
     font-size: 0.85rem;
 }
 
-/* The lone director's card: as wide as the page, photo beside the full bio note */
+/* The lone director's card: as wide as the page, photo beside the full bio note.
+   Compact enough that the whole card fits on screen when the Team page opens. */
 .member-card-wide {
-    gap: 2rem;
-    padding: 1.5rem;
+    gap: 1.75rem;
+    padding: 1.25rem;
 }
 
 .member-card-wide .member-photo {
-    width: 220px;
-    aspect-ratio: 4 / 5;
-    flex-shrink: 0;
+    width: 200px;
     align-self: flex-start;
 }
 
 .member-card-wide h3 {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
 }
 
 .member-bio h2 {
-    margin: 0.75rem 0 0.25rem;
+    margin: 0.4rem 0 0.15rem;
     font-size: 0.8rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-muted);
 }
 
-.member-bio p {
-    line-height: 1.7;
+.member-card-wide .member-bio p {
+    font-size: 0.92rem;
+    line-height: 1.55;
 }
 
-/* Shown instead of the full bio note on phones (see the max-width: 768px rules) */
+/* Short bio and interests, shown instead of the full bio note on phones
+   (see the max-width: 768px rules) */
 .member-bio-short {
     display: none;
 }
-
-
 
 /* Photo beside text, in a list (news, blog) */
 .media-item {
@@ -1529,7 +1541,9 @@ a:hover,
     }
 
     .member-bio-short {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
     }
 
     .card-box-row {

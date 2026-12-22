@@ -26,7 +26,7 @@
 - **Corners:** Use `rounded-box` or `var(--radius-box)`
 - **Markdown-driven:** All content in `.md` files with YAML frontmatter
 - **Photos:** `image` fields hold a path under `public/`, such as `/images/news/x.jpg`. Files there are served as they are, so resize to about 800px wide first
-- **Team cards:** `MemberCard.astro` uses `short_bio` and `interests`, falling back to `summary` and the first two `research` items. Profile pages use `research` and the Markdown body
+- **Team cards:** `MemberCard.astro` uses `short_bio` and `interests`, falling back to `summary` and the first two `research` items. A lone director gets a wide card with the Markdown bio note (`short_bio` on phones). Each section sorts by `order`, then first name. Profile pages use `research` and the Markdown body
 - **Home page:** One file per section in `src/content/home/`, sorted by `order`. The lowest is the welcome section
 - **Links between pages:** Check `PAGES.<page>.isActive` before linking to a page from shared components
 - **Theme config:** Use `THEME_CONFIG` for theme settings (lightAndDark, themeLight, themeDark)

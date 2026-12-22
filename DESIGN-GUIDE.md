@@ -39,8 +39,9 @@ All styles are defined in `@src/styles/global.css`. No inline `<style>` allowed 
 | `card-grid` | Grid that holds boxed cards |
 | `card-box` | Boxed card with border, accent border, soft shadow and lift on hover |
 | `card-box-row` | Add to `card-box` to put a photo beside the text |
+| `team-header` | Add to `page-header` on the Team page: less space under the title, so the director's card fits on screen |
 | `team-grid` | Team page grid: three cards in a row on a laptop, two on a tablet, one on a phone |
-| `member-card`, `member-photo`, `member-role` | Team cards: a square photo on top, kept to the top of the picture, with the text below |
+| `member-card`, `member-head`, `member-photo`, `member-role` | Team cards: a small 4:5 photo beside the name and role, then the whole short bio below |
 | `member-card-wide`, `member-bio`, `member-bio-short` | The lone director's card: as wide as the page, with the photo beside the full bio note. On phones and small windows it shows `short_bio` instead |
 | `media-item` | List item with room for a photo beside the text (add `has-image` when there is one) |
 | `media-image` | Photo inside a `media-item`, in its own shape. Size limit: `src/utils/photoSize.ts` |

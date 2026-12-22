@@ -13,31 +13,43 @@ const { name, photo, position, short_bio, summary, interests, research } = membe
 const bio = short_bio ?? summary;
 const topics = (interests ?? research ?? []).slice(0, 2);
 const Content = wide ? (await render(member)).Content : null;
+const href = `${import.meta.env.BASE_URL}/team/${member.id}`;
+const photoSrc = `${import.meta.env.BASE_URL}${photo}`;
 ---
 
-{/* Team card: photo on top and text below, or photo beside the bio note when wide (see "Team cards" in global.css) */}
-<a
-    href={`${import.meta.env.BASE_URL}/team/${member.id}`}
-    class:list={["card-box member-card", { "card-box-row member-card-wide": wide }]}
->
-    <img src={`${import.meta.env.BASE_URL}${photo}`} alt={name} class="member-photo" />
+{/* See "Team cards" in global.css */}
+{
+    Content ? (
+        // Wide card: photo beside the full bio note (the short bio on phones and small windows)
+        <a href={href} class="card-box card-box-row member-card member-card-wide">
+            <img src={photoSrc} alt={name} class="member-photo" />
 
-    <div class="flex flex-col gap-1">
-        <h3>{name}</h3>
-        <p class="member-role">{position}</p>
-        {
-            Content ? (
-                <>
-                    {/* Full bio note on larger screens; on phones and small windows, short_bio instead */}
-                    <div class="member-bio">
-                        <Content />
-                    </div>
-                    <div class="member-bio-short">{bio && <p>{bio}</p>}</div>
-                </>
-            ) : (
-                bio && <p>{bio}</p>
-            )
-        }
-        {topics.length > 0 && <p class="body-sm">{topics.join(" • ")}</p>}
-    </div>
-</a>
+            <div class="flex flex-col gap-1">
+                <h3>{name}</h3>
+                <p class="member-role">{position}</p>
+                <div class="member-bio">
+                    <Content />
+                </div>
+                {/* The full bio covers their interests, so these show only with the short bio */}
+                <div class="member-bio-short">
+                    {bio && <p>{bio}</p>}
+                    {topics.length > 0 && <p class="body-sm">{topics.join(" • ")}</p>}
+                </div>
+            </div>
+        </a>
+    ) : (
+        // Card: small photo beside the name and role, then the whole short bio below
+        <a href={href} class="card-box member-card">
+            <div class="member-head">
+                <img src={photoSrc} alt={name} class="member-photo" />
+                <div class="flex flex-col gap-1">
+                    <h3>{name}</h3>
+                    <p class="member-role">{position}</p>
+                </div>
+            </div>
+
+            {bio && <p>{bio}</p>}
+            {topics.length > 0 && <p class="body-sm">{topics.join(" • ")}</p>}
+        </a>
+    )
+}
