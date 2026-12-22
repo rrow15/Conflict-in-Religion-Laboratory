@@ -1,9 +1,9 @@
 ---
 name: Constanza Gonzáles-Vásquez
 
-group: graduate
+group: "graduate"
 
-position: Graduate Researcher
+position: "MA Student"
 
 affiliation: Conflict in Religion Laboratory
 
@@ -38,7 +38,6 @@ awards: []
 
 featured: false
 
-order: 1
 ---
 
 ## Bio Note

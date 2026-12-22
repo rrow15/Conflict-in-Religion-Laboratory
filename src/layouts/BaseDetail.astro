@@ -4,6 +4,7 @@ import BaseLayout from "./BaseLayout.astro";
 import BackLink from "../components/ui/BackLink.astro";
 import Tag from "../components/ui/Tag.astro";
 import Icon from "../components/ui/Icon.astro";
+import Authors from "../components/ui/Authors.astro";
 import { getDetailItem } from "../utils/adapters";
 import { SITE } from "../config";
 
@@ -39,7 +40,7 @@ const ogImage = entry.data.image || SITE.ogImage;
             <BackLink href={detail.backHref} label={collection} />
             {detail.externalUrl && (
                 <a href={detail.externalUrl} target="_blank" rel="noopener noreferrer" class="link">
-                    View external
+                    {collection === "publications" ? "Read paper" : "View external"}
                 </a>
             )}
         </div>
@@ -52,7 +53,7 @@ const ogImage = entry.data.image || SITE.ogImage;
                     {meta.map((m: any) => (
                         <span class="flex items-center gap-1">
                             <Icon name={m.icon} size={14} />
-                            <span>{m.value}</span>
+                            <span>{m.label === "Author" ? <Authors authors={m.value} /> : m.value}</span>
                         </span>
                     ))}
                 </div>

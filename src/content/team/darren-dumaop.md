@@ -11,7 +11,8 @@ photo: /images/team/darren-dumaop.jpg
 
 summary: Studies intergroup conflict and political psychology.
 
-# Shown on the Team page card
+# Shown on the Team page card. As the only director, his card shows the full
+# bio note below instead, and this short bio on phones and small windows.
 short_bio: "Associate Professor and Associate Dean of the College of Liberal Arts at DLSU, and the lab's first director."
 interests:
   - "Religious identity and transformation"
@@ -39,7 +40,6 @@ awards:
 
 featured: true
 
-order: 1
 ---
 
 ## Bio Note

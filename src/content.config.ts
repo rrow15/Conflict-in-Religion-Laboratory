@@ -112,8 +112,11 @@ const team = defineCollection({
 
         group: z.enum([
             "director",
-            "graduate",
-            "undergraduate",
+            "staff", // Lab Staff
+            "graduate", // Graduate Researchers
+            "undergraduate", // Undergraduate Researchers
+            "graduate-member", // Graduate Members
+            "undergraduate-member", // Undergraduate Members
             "affiliate",
             "alumni",
         ]),

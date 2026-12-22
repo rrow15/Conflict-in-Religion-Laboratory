@@ -5,4 +5,4 @@ type: "Celebration"
 image: "/images/news/jesus.png"
 ---
 
-We finally have a website for CORE!
+We finally have a website! Have a look around.

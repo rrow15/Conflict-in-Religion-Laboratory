@@ -10,16 +10,21 @@ if (PAGES.team.isActive === false) {
 
 const members = await getCollection("team");
 
-members.sort((a, b) => a.data.order - b.data.order);
+// Each section is in first-name order. Give someone a lower `order` to put them first.
+members.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
 
 // Groups shown as cards, in page order. Groups with no members are hidden.
 const cardGroups = [
     { group: "director", title: "Director" },
+    { group: "staff", title: "Lab Staff" },
     { group: "graduate", title: "Graduate Researchers" },
-    { group: "undergraduate", title: "Undergraduate Members" },
+    { group: "undergraduate", title: "Undergraduate Researchers" },
+    { group: "graduate-member", title: "Graduate Members" },
+    { group: "undergraduate-member", title: "Undergraduate Members" },
     { group: "affiliate", title: "Affiliate Researchers" },
 ]
     .map(({ group, title }) => ({
+        group,
         title,
         members: members.filter((member) => member.data.group === group),
     }))
@@ -35,15 +40,20 @@ const alumni = members.filter((member) => member.data.group === "alumni");
     </header>
 
     {
-        cardGroups.map(({ title, members }) => (
+        cardGroups.map(({ group, title, members }) => (
             <section class="section">
                 <h2 class="section-title">{title}</h2>
 
-                <div class="card-grid">
-                    {members.map((member) => (
-                        <MemberCard member={member} />
-                    ))}
-                </div>
+                {/* A lone director gets one wide card with the full bio note */}
+                {group === "director" && members.length === 1 ? (
+                    <MemberCard member={members[0]} wide />
+                ) : (
+                    <div class="team-grid">
+                        {members.map((member) => (
+                            <MemberCard member={member} />
+                        ))}
+                    </div>
+                )}
             </section>
         ))
     }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <!-- Stand-in team photo until a real one is added -->
+  <rect width="400" height="500" fill="#e7e5e4"/>
+  <circle cx="200" cy="190" r="80" fill="#a8a29e"/>
+  <path d="M60 500c0-90 63-150 140-150s140 60 140 150z" fill="#a8a29e"/>
+</svg>

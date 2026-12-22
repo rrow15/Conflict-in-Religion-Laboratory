@@ -5,4 +5,4 @@ type: "Congratulations"
 image: "/images/news/congratulations.jpg"
 ---
 
-We congratulate our researchers on their recent presentations and contributions to the psychological study of religion.
+Congrats to everyone who presented and shared their work lately. We're proud of you!

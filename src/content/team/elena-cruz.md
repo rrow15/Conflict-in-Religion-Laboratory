@@ -1,9 +1,9 @@
 ---
 name: Maria Elena Severina Cruz
 
-group: graduate
+group: "graduate"
 
-position: Graduate Researcher
+position: "PhD Student"
 
 affiliation: Department of Psychology, De La Salle University, Manila
 
@@ -38,9 +38,10 @@ selected_publications:
 awards:
   - "Alfredo V. Lagmay Award for Psychological Research"
 
+order: 1
+
 featured: false
 
-order: 2
 ---
 
 ## Bio Note

@@ -1,8 +1,8 @@
 ---
-title: "CORE hosts its first research roundtable"
+title: "Our first research roundtable"
 date: "2026-07-15"
 type: "Events & Activities"
 image: "/images/news/research-roundtable.jpg"
 ---
 
-Researchers and students gathered for an afternoon of discussion on current questions in the psychological study of religion.
+Researchers and students got together for an afternoon of talking through big questions in the psychology of religion.

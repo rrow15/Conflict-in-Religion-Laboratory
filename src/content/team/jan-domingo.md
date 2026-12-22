@@ -1,9 +1,9 @@
 ---
 name: Jan Marco Domingo
 
-group: undergraduate
+group: "undergraduate"
 
-position: Undergraduate Research Assistant
+position: "Undergraduate Researcher"
 
 affiliation: Department of Psychology, De La Salle University; Psychology of Hope and Well-being Research Lab, De La Salle University
 
@@ -38,7 +38,6 @@ awards: []
 
 featured: false
 
-order: 1
 ---
 
 ## Bio Note

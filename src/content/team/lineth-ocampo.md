@@ -1,9 +1,9 @@
 ---
 name: Lineth Ocampo
 
-group: graduate
+group: "graduate-member"
 
-position: Graduate Researcher
+position: "Research Assistant"
 
 affiliation: Department of Psychology, De La Salle University; Psychological Association of the Philippines
 
@@ -36,7 +36,6 @@ awards: []
 
 featured: false
 
-order: 4
 ---
 
 ## Bio Note

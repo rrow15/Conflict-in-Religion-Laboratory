@@ -4,4 +4,4 @@ date: "2026-07-22"
 type: "Congratulations"
 ---
 
-CORE congratulates our graduating researchers on reaching this important milestone. We are proud of all the work that brought them here.
+Congrats to our graduating researchers on defending their theses! So proud of you.

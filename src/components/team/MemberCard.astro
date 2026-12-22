@@ -1,25 +1,43 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
 
 interface Props {
     member: CollectionEntry<"team">;
+    // wide: as wide as the page, photo beside the full bio note (used for a lone director)
+    wide?: boolean;
 }
 
-const { member } = Astro.props;
+const { member, wide = false } = Astro.props;
 const { name, photo, position, short_bio, summary, interests, research } = member.data;
 
 const bio = short_bio ?? summary;
 const topics = (interests ?? research ?? []).slice(0, 2);
+const Content = wide ? (await render(member)).Content : null;
 ---
 
-{/* Team card: portrait photo beside the text (see "Team cards" in global.css) */}
-<a href={`${import.meta.env.BASE_URL}/team/${member.id}`} class="card-box card-box-row member-card">
+{/* Team card: photo on top and text below, or photo beside the bio note when wide (see "Team cards" in global.css) */}
+<a
+    href={`${import.meta.env.BASE_URL}/team/${member.id}`}
+    class:list={["card-box member-card", { "card-box-row member-card-wide": wide }]}
+>
     <img src={`${import.meta.env.BASE_URL}${photo}`} alt={name} class="member-photo" />
 
-    <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-1">
         <h3>{name}</h3>
         <p class="member-role">{position}</p>
-        {bio && <p>{bio}</p>}
+        {
+            Content ? (
+                <>
+                    {/* Full bio note on larger screens; on phones and small windows, short_bio instead */}
+                    <div class="member-bio">
+                        <Content />
+                    </div>
+                    <div class="member-bio-short">{bio && <p>{bio}</p>}</div>
+                </>
+            ) : (
+                bio && <p>{bio}</p>
+            )
+        }
         {topics.length > 0 && <p class="body-sm">{topics.join(" • ")}</p>}
     </div>
 </a>

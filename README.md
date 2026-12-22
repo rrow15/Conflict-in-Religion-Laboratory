@@ -78,7 +78,7 @@ order: 5
 Write the biography here.
 ```
 
-- `group` must be one of `director`, `graduate`, `undergraduate`, `affiliate` or `alumni`.
+- `group` must be one of `director`, `staff` (Lab Staff), `graduate` (Graduate Researchers), `undergraduate` (Undergraduate Researchers), `graduate-member`, `undergraduate-member`, `affiliate` or `alumni`.
 - `order` sets the position within the group. Lower numbers come first.
 - `short_bio` and `interests` are only for the card on the Team page. Keep to one or two of each. If you leave them out, the card uses `summary` and the first two `research` items.
 - The text below the `---` and the `research` list appear on the person's profile page.
@@ -145,6 +145,8 @@ Add `layout: "center"` for a key section with no picture, centred and larger (se
 ### Publications and blog posts
 
 See `example_contents/publication.md` and `example_contents/post.md` for samples.
+
+In a publication's `author` list, wrap lab members in double stars to show them in bold, for example `author: "**Darren Dumaop**, Jane Smith"`.
 
 ## Viewing the site on your computer
 

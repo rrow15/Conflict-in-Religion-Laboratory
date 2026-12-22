@@ -4,4 +4,4 @@ date: "2026-08-09"
 type: "Announcement"
 ---
 
-We are excited to welcome new members to the Conflict in Religion Laboratory and look forward to the research and conversations ahead.
+Say hi to the newest faces at CORE! We're excited to have you on board.

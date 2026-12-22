@@ -1,7 +1,7 @@
 ---
 name: Patricia Beatrice Maloles
 
-group: graduate
+group: "staff"
 
 position: Laboratory Manager
 
@@ -38,7 +38,6 @@ awards:
   
 featured: false
 
-order: 3
 ---
 
 ## Bio Note
